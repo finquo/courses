@@ -126,7 +126,7 @@ export default function PoliciesPage() {
 						)}
 						<li style={{ marginBottom: 6 }}>
 							Offer prices may change in the future. The price you pay is the
-							one shown when you enrol.
+							one shown when you enroll.
 						</li>
 					</ul>
 				</section>
@@ -153,7 +153,7 @@ export default function PoliciesPage() {
 						<li style={{ marginBottom: 6 }}>
 							Each course gives{" "}
 							<b style={{ color: "var(--ink)" }}>2 years of access</b> from the
-							date you enrol. During that time your child can watch and rewatch
+							date you enroll. During that time your child can watch and rewatch
 							every video.
 						</li>
 						<li style={{ marginBottom: 6 }}>
@@ -208,7 +208,7 @@ export default function PoliciesPage() {
 						part.
 					</p>
 					<p style={{ margin: "0 0 14px", color: "var(--ink-2)" }}>
-						Before you enrol, please read the course curriculum on our page and
+						Before you enroll, please read the course curriculum on our page and
 						contact us with any questions. We&apos;re happy to help you choose
 						the right level.
 					</p>
@@ -249,7 +249,7 @@ export default function PoliciesPage() {
 						}}
 					>
 						<li style={{ marginBottom: 6 }}>
-							the parent&apos;s name and contact details, to enrol you and send
+							the parent&apos;s name and contact details, to enroll you and send
 							progress reports
 						</li>
 						<li style={{ marginBottom: 6 }}>

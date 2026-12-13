@@ -5,12 +5,9 @@ export function Brand({ href = "#top" }: { href?: string }) {
 	return (
 		<a className="brand" href={href} aria-label="Finquo Junior home">
 			<svg aria-hidden="true">
-				<use href="#logo" />
+				<use href="#logo-with-text" />
 			</svg>
-			<div>
-				<b>FINQUO</b>
-				<span>Junior</span>
-			</div>
+			<span className="sr">Finquo Junior</span>
 		</a>
 	);
 }

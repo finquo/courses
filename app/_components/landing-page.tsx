@@ -210,7 +210,7 @@ export function LandingPage() {
 						href="#buy"
 						onClick={goTo("buy")}
 					>
-						Enrol
+						Enroll
 					</a>
 				</div>
 			</header>
@@ -463,7 +463,7 @@ export function LandingPage() {
 											className="btn btn-primary btn-sm"
 											onClick={() => onCard(c.id, c.level, "buy")}
 										>
-											Enrol
+											Enroll
 										</button>
 									</div>
 								</article>
@@ -552,7 +552,7 @@ export function LandingPage() {
 									data-ev="bundle_enrol_click"
 									data-level={picked.map((c) => c.level).join("+")}
 								>
-									Enrol in the bundle
+									Enroll in the bundle
 								</a>
 							</div>
 						</div>
@@ -655,7 +655,7 @@ export function LandingPage() {
 										data-ev="enrol_click"
 										data-level={course.level}
 									>
-										Enrol in Level {course.level}
+										Enroll in Level {course.level}
 									</a>
 									<a
 										className="btn btn-quiet btn-block"
@@ -856,10 +856,10 @@ export function LandingPage() {
 							<ol className="steps">
 								<li className="step">
 									<span className="n">1</span>
-									<h3>Enrol and get a login</h3>
+									<h3>Enroll and get a login</h3>
 									<p>
 										Pick the level and language. We share your child's login
-										after you enrol.
+										after you enroll.
 									</p>
 								</li>
 								<li className="step">
@@ -1164,7 +1164,7 @@ export function LandingPage() {
 							<details>
 								<summary>How long do we have access?</summary>
 								<p>
-									2 years from the day you enrol. Your child can rewatch any
+									2 years from the day you enroll. Your child can rewatch any
 									video during that time.
 								</p>
 							</details>
@@ -1221,14 +1221,14 @@ export function LandingPage() {
 								<summary>Can I get a refund?</summary>
 								<p>
 									No. Course purchases are non-refundable, so please check the
-									curriculum and ask us any questions before you enrol. See our{" "}
+									curriculum and ask us any questions before you enroll. See our{" "}
 									<a href="/policies#refunds">refund policy</a>.
 								</p>
 							</details>
 							<details>
 								<summary>What do we need to start?</summary>
 								<p>
-									Any phone, tablet or computer with internet. After you enrol,
+									Any phone, tablet or computer with internet. After you enroll,
 									your child gets a login and can start straight away.
 								</p>
 							</details>
@@ -1352,7 +1352,7 @@ export function LandingPage() {
 					<span className="gst">incl. GST</span>
 				</div>
 				<a className="btn btn-primary" href="#buy" onClick={goTo("buy")}>
-					Enrol
+					Enroll
 				</a>
 			</div>
 		</>
