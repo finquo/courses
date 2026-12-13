@@ -6,6 +6,8 @@ import {
 	INCLUDED,
 	PHOTO_SLOTS,
 	PRODUCT_SHOTS,
+	socials,
+	supportEmailLink,
 	TESTIMONIALS,
 	type Testimonial,
 	VIDEO_TESTIMONIAL,
@@ -1296,7 +1298,10 @@ export function LandingPage() {
 						<div>
 							<h4>Contact</h4>
 							<p>
-								<a href="mailto:info@finquo.ai">info@finquo.ai</a>
+								<a href={`mailto:${socials.email}`}>{socials.email}</a>
+							</p>
+							<p>
+								<a href={`mailto:${supportEmailLink}`}>{supportEmailLink}</a>
 							</p>
 							<p>Phone and WhatsApp</p>
 							<p>
@@ -1309,7 +1314,7 @@ export function LandingPage() {
 						<div>
 							<h4>More from Finquo</h4>
 							<p>
-								<a href="https://finquo.ai" target="_blank" rel="noopener">
+								<a href={socials.website} target="_blank" rel="noopener">
 									Live 1-on-1 programme
 								</a>
 							</p>
@@ -1329,6 +1334,16 @@ export function LandingPage() {
 									rel="noopener"
 								>
 									Mentors
+								</a>
+							</p>
+							<p>
+								<a href={socials.instagram} target="_blank" rel="noopener">
+									Instagram
+								</a>
+							</p>
+							<p>
+								<a href={socials.youtube} target="_blank" rel="noopener">
+									YouTube
 								</a>
 							</p>
 						</div>
