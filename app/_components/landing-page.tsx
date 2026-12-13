@@ -7,7 +7,6 @@ import {
 	PHOTO_SLOTS,
 	PRODUCT_SHOTS,
 	socials,
-	supportEmailLink,
 	TESTIMONIALS,
 	type Testimonial,
 	VIDEO_TESTIMONIAL,
@@ -89,7 +88,7 @@ export function LandingPage() {
 	const [courseId, setCourseId] = useState(COURSES[0].id);
 	const [mockId, setMockId] = useState(COURSES[0].id);
 	const [fading, setFading] = useState(false);
-	const [lang, setLang] = useState("English");
+	const [lang, setLang] = useState("Malayalam");
 	const [grade, setGrade] = useState<number | null>(null);
 	const [showAll, setShowAll] = useState(false);
 	const [bundleIds, setBundleIds] = useState<CourseId[]>(
@@ -629,27 +628,35 @@ export function LandingPage() {
 									<PriceBox id={course.id} />
 									<fieldset className="lang">
 										<legend>Course language</legend>
-										{["English", "Malayalam"].map((l) => (
-											<label key={l}>
-												<input
-													type="radio"
-													name="lang"
-													value={l}
-													checked={lang === l}
-													onChange={() => {
-														setLang(l);
-														track("language_selected", {
-															language: l,
-															level: course.level,
-														});
-													}}
-												/>
-												<span>
-													{l}
-													{l === "Malayalam" && <small lang="ml">മലയാളം</small>}
-												</span>
-											</label>
-										))}
+										{["Malayalam", "English"].map((l) => {
+											const comingSoon = l === "English";
+											return (
+												<label key={l}>
+													<input
+														type="radio"
+														name="lang"
+														value={l}
+														checked={lang === l}
+														disabled={comingSoon}
+														onChange={() => {
+															setLang(l);
+															track("language_selected", {
+																language: l,
+																level: course.level,
+															});
+														}}
+													/>
+													<span>
+														{l}
+														{comingSoon ? (
+															<small>Coming soon</small>
+														) : (
+															<small lang="ml">മലയാളം</small>
+														)}
+													</span>
+												</label>
+											);
+										})}
 									</fieldset>
 									<a
 										className="btn btn-primary btn-block"
@@ -1299,9 +1306,6 @@ export function LandingPage() {
 							<h4>Contact</h4>
 							<p>
 								<a href={`mailto:${socials.email}`}>{socials.email}</a>
-							</p>
-							<p>
-								<a href={`mailto:${supportEmailLink}`}>{supportEmailLink}</a>
 							</p>
 							<p>Phone and WhatsApp</p>
 							<p>

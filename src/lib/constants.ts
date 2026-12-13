@@ -355,8 +355,6 @@ export const socials = {
 	email: "info@finquo.ai",
 };
 
-export const supportEmailLink = "team@finquo.ai";
-
 export function waLink(message: string) {
 	return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
