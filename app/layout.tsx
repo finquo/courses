@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 		type: "website",
 		images: [
 			{
-				url: "/banner-blobs.png",
+				url: "/banner.jpg",
 				width: 1200,
 				height: 630,
 				alt: "Finquo Junior",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 		title: "Financial literacy courses for Grade 4 to 12 | Finquo Junior",
 		description: `Recorded video courses with quizzes, parent reports and a certificate. English or Malayalam, 2 years of access, ${PRICE_LABEL} per course.`,
 	},
-	twitter: { card: "summary_large_image", images: ["/banner-blobs.png"] },
+	twitter: { card: "summary_large_image", images: ["/banner.jpg"] },
 	icons: { icon: "/favicon.png" },
 };
 
