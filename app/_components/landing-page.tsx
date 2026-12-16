@@ -176,13 +176,26 @@ export function LandingPage() {
 				level: el.dataset.level ?? String(course.level),
 				language: lang,
 			});
-			if (
-				ev === "enrol_click" ||
-				(ev === "bundle_enrol_click" &&
-					!el.hasAttribute("aria-disabled"))
+			if (ev === "enrol_click") {
+				trackMetaEvent({
+					event: "InitiateCheckout",
+					customData: {
+						contentIds: [course.id],
+						value: coursePrice(course.id).payable,
+						currency: "INR",
+					},
+				});
+			} else if (
+				ev === "bundle_enrol_click" &&
+				!el.hasAttribute("aria-disabled")
 			) {
 				trackMetaEvent({
 					event: "InitiateCheckout",
+					customData: {
+						contentIds: bundleIds,
+						value: quote(bundleIds).payable,
+						currency: "INR",
+					},
 				});
 			} else if (ev === "whatsapp_click") {
 				trackMetaEvent({ event: "Contact" });
@@ -190,7 +203,7 @@ export function LandingPage() {
 		};
 		document.addEventListener("click", onClick);
 		return () => document.removeEventListener("click", onClick);
-	}, [course.level, lang]);
+	}, [course.id, course.level, lang, bundleIds]);
 
 	const selectCourse = (id: CourseId) => {
 		setCourseId(id);
@@ -212,6 +225,11 @@ export function LandingPage() {
 		});
 		trackMetaEvent({
 			event: target === "course" ? "ViewContent" : "AddToCart",
+			customData: {
+				contentIds: [id],
+				value: coursePrice(id).payable,
+				currency: "INR",
+			},
 		});
 		window.setTimeout(() => scrollToId(target), 50);
 	};
@@ -724,6 +742,12 @@ export function LandingPage() {
 											});
 											trackMetaEvent({
 												event: "ViewContent",
+												customData: {
+													contentIds: [x.id],
+													value: coursePrice(x.id)
+														.payable,
+													currency: "INR",
+												},
 											});
 										}}
 									>
