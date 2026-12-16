@@ -89,6 +89,7 @@ export function LandingPage() {
 	const [mockId, setMockId] = useState(COURSES[0].id);
 	const [fading, setFading] = useState(false);
 	const [lang, setLang] = useState("Malayalam");
+	const [search, setSearch] = useState("");
 	const [grade, setGrade] = useState<number | null>(null);
 	const [showAll, setShowAll] = useState(false);
 	const [bundleIds, setBundleIds] = useState<CourseId[]>(
@@ -120,6 +121,7 @@ export function LandingPage() {
 	}, [courseId, mockId]);
 
 	useEffect(() => {
+		setSearch(window.location.search);
 		setShowSlots(window.location.hash === "#slots");
 		const onScroll = () => setScrolled(window.scrollY > 8);
 		onScroll();
@@ -546,7 +548,11 @@ export function LandingPage() {
 									className="btn btn-primary btn-block"
 									href={
 										bundleReady
-											? paymentLink(picked.map((c) => c.id))
+											? paymentLink(
+													picked.map((c) => c.id),
+													"IN",
+													search,
+												)
 											: undefined
 									}
 									aria-disabled={bundleReady ? undefined : true}
@@ -660,7 +666,7 @@ export function LandingPage() {
 									</fieldset>
 									<a
 										className="btn btn-primary btn-block"
-										href={paymentLink([course.id])}
+										href={paymentLink([course.id], "IN", search)}
 										data-ev="enrol_click"
 										data-level={course.level}
 									>

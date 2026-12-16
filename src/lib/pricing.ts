@@ -66,13 +66,33 @@ export const BUNDLE_OFFER = (() => {
 		.join(" and ");
 })();
 
-/** Checkout on the app: /payment?courses=["l1","l2"]&country=IN */
-export function paymentLink(ids: readonly CourseId[], country = "IN") {
+const PRESERVED_PARAMS = [
+	"utm_source",
+	"utm_medium",
+	"utm_campaign",
+	"utm_content",
+	"utm_term",
+	"fbclid",
+] as const;
+
+/** Checkout on the app: /purchase/courses?ids=l1,l2&country=IN */
+export function paymentLink(
+	ids: readonly CourseId[],
+	country = "IN",
+	search?: string,
+) {
 	const url = new URL(
 		"/purchase/courses",
 		appOrigin(process.env.NEXT_PUBLIC_APP_DOMAIN),
 	);
 	url.searchParams.set("ids", ids.join(","));
 	url.searchParams.set("country", country);
+	if (search) {
+		const incoming = new URLSearchParams(search);
+		for (const key of PRESERVED_PARAMS) {
+			const val = incoming.get(key);
+			if (val) url.searchParams.set(key, val);
+		}
+	}
 	return url.href;
 }

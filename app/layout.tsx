@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { appOrigin } from "@/lib/app-url";
 import { PRICE_LABEL } from "@/lib/pricing";
+import MetaPixel from "./_components/meta-pixel";
 
 const title = "Finquo Junior | Recorded Financial Literacy Courses";
 const description = `Recorded financial literacy courses for Grade 4 to 12 in English and Malayalam. 10 modules, 3 to 4 hours of video, quizzes, parent reports and a certificate, with 2 years of access. ${PRICE_LABEL} including GST.`;
@@ -47,7 +48,10 @@ export default function RootLayout({
 					rel="stylesheet"
 				/>
 			</head>
-			<body>{children}</body>
+			<body>
+				{children}
+				<MetaPixel />
+			</body>
 		</html>
 	);
 }
