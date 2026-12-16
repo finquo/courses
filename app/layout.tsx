@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { appOrigin } from "@/lib/app-url";
 import { PRICE_LABEL } from "@/lib/pricing";
+import Clarity from "./_components/clarity";
+import GoogleAnalytics from "./_components/google-analytics";
 import MetaPixel from "./_components/meta-pixel";
 
 const title = "Finquo Junior | Recorded Financial Literacy Courses";
@@ -26,7 +28,10 @@ export const metadata: Metadata = {
 		title: "Financial literacy courses for Grade 4 to 12 | Finquo Junior",
 		description: `Recorded video courses with quizzes, parent reports and a certificate. English or Malayalam, 2 years of access, ${PRICE_LABEL} per course.`,
 	},
-	twitter: { card: "summary_large_image", images: ["/banner-blobs.png"] },
+	twitter: {
+		card: "summary_large_image",
+		images: ["/banner-blobs.png"],
+	},
 	icons: { icon: "/favicon.png" },
 };
 
@@ -51,6 +56,8 @@ export default function RootLayout({
 			<body>
 				{children}
 				<MetaPixel />
+				<GoogleAnalytics />
+				<Clarity />
 			</body>
 		</html>
 	);

@@ -13,7 +13,9 @@ const url = `${appOrigin(process.env.NEXT_PUBLIC_APP_DOMAIN)}/api/openapi/course
 const useFile = existsSync(file);
 
 function fail(reason: string): never {
-	console.error(`Could not get prices from ${useFile ? file : url}\n${reason}`);
+	console.error(
+		`Could not get prices from ${useFile ? file : url}\n${reason}`,
+	);
 	process.exit(1);
 }
 

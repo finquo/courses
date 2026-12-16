@@ -105,4 +105,3 @@ The page follows the design on these; don't change them without an answer.
 
 - Commit or push only when asked.
 - On Windows, PowerShell 5.1 writes a UTF-8 BOM. It has broken the build via `package.json` and made `^` line matches in `sed` fail. Use the editor tools or Bash to write files.
-

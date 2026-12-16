@@ -12,7 +12,9 @@ declare global {
 }
 
 function hasFbcCookie() {
-	return document.cookie.split("; ").some((entry) => entry.startsWith("_fbc="));
+	return document.cookie
+		.split("; ")
+		.some((entry) => entry.startsWith("_fbc="));
 }
 
 function captureFbclidCookie() {

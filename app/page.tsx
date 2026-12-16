@@ -21,7 +21,10 @@ const courseSchema = {
 			priceCurrency: "INR",
 			category: "Paid",
 		},
-		hasCourseInstance: { "@type": "CourseInstance", courseMode: "Online" },
+		hasCourseInstance: {
+			"@type": "CourseInstance",
+			courseMode: "Online",
+		},
 	})),
 };
 
@@ -30,7 +33,9 @@ export default function Home() {
 		<>
 			<script
 				type="application/ld+json"
-				dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema) }}
+				dangerouslySetInnerHTML={{
+					__html: JSON.stringify(courseSchema),
+				}}
 			/>
 			<IconsSprite />
 			<LandingPage />

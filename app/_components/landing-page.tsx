@@ -55,12 +55,15 @@ const goTo = (id: string) => (e: React.MouseEvent) => {
 	scrollToId(id);
 };
 
-// Analytics hook: pushes events to window.dataLayer (Google Tag Manager style).
-// Nothing is sent until a tag manager is added.
+// Analytics hook: pushes events to window.dataLayer and forwards to GA4 when loaded.
 function track(event: string, params: Record<string, unknown> = {}) {
-	const w = window as Window & { dataLayer?: unknown[] };
+	const w = window as Window & {
+		dataLayer?: unknown[];
+		gtag?: (...args: unknown[]) => void;
+	};
 	w.dataLayer ??= [];
 	w.dataLayer.push({ event, ...params });
+	w.gtag?.("event", event, params);
 }
 
 function Stars({ n }: { n: number }) {
@@ -77,7 +80,13 @@ function ReviewCard({ t, warm }: { t: Testimonial; warm?: boolean }) {
 			<Stars n={t.stars} />
 			<blockquote>{t.quote}</blockquote>
 			<figcaption className="rv-who">
-				<img src={t.photo} alt="" width="44" height="44" loading="lazy" />
+				<img
+					src={t.photo}
+					alt=""
+					width="44"
+					height="44"
+					loading="lazy"
+				/>
 				<span>
 					<b>{t.name}</b>
 					{t.detail}
@@ -128,7 +137,9 @@ export function LandingPage() {
 		setShowSlots(window.location.hash === "#slots");
 		const onScroll = () => setScrolled(window.scrollY > 8);
 		onScroll();
-		window.addEventListener("scroll", onScroll, { passive: true });
+		window.addEventListener("scroll", onScroll, {
+			passive: true,
+		});
 		return () => window.removeEventListener("scroll", onScroll);
 	}, []);
 
@@ -167,9 +178,12 @@ export function LandingPage() {
 			});
 			if (
 				ev === "enrol_click" ||
-				(ev === "bundle_enrol_click" && !el.hasAttribute("aria-disabled"))
+				(ev === "bundle_enrol_click" &&
+					!el.hasAttribute("aria-disabled"))
 			) {
-				trackMetaEvent({ event: "InitiateCheckout" });
+				trackMetaEvent({
+					event: "InitiateCheckout",
+				});
 			} else if (ev === "whatsapp_click") {
 				trackMetaEvent({ event: "Contact" });
 			}
@@ -251,14 +265,17 @@ export function LandingPage() {
 					<div className="wrap hero-grid">
 						<div className="hero-copy">
 							<h1>
-								Teach your child how <span className="hl">money</span> works.
+								Teach your child how{" "}
+								<span className="hl">money</span> works.
 							</h1>
 							<p className="lead">
-								Recorded financial literacy courses for Grade 4 to 12, in
-								English or <span className="ml">മലയാളം</span>. Short video
-								lessons, a quiz after every module and a certificate at the end.
-								Parents get a report as each module is finished. Learn from
-								anywhere, in any time zone.
+								Recorded financial literacy courses for Grade 4
+								to 12, in English or{" "}
+								<span className="ml">മലയാളം</span>. Short video
+								lessons, a quiz after every module and a
+								certificate at the end. Parents get a report as
+								each module is finished. Learn from anywhere, in
+								any time zone.
 							</p>
 
 							<div className="picker" ref={pickerRef}>
@@ -266,7 +283,11 @@ export function LandingPage() {
 								<fieldset
 									className="chips"
 									aria-labelledby="cls-q"
-									style={{ border: 0, padding: 0, marginInline: 0 }}
+									style={{
+										border: 0,
+										padding: 0,
+										marginInline: 0,
+									}}
 								>
 									{GRADES.map((g) => (
 										<button
@@ -284,21 +305,30 @@ export function LandingPage() {
 								<p
 									className="match"
 									aria-live="polite"
-									style={levelVars(gradeCourse?.color ?? course.color)}
+									style={levelVars(
+										gradeCourse?.color ?? course.color,
+									)}
 								>
 									{gradeCourse ? (
 										<>
-											<span className="sw" aria-hidden="true" />
+											<span
+												className="sw"
+												aria-hidden="true"
+											/>
 											<span>
 												Grade {grade} takes{" "}
 												<b>
-													Level {gradeCourse.level}: {gradeCourse.title}
+													Level {gradeCourse.level}:{" "}
+													{gradeCourse.title}
 												</b>
-												, taught by {gradeCourse.teacher}.
+												, taught by{" "}
+												{gradeCourse.teacher}.
 											</span>
 										</>
 									) : (
-										<span>Tap a grade to see the right course.</span>
+										<span>
+											Tap a grade to see the right course.
+										</span>
 									)}
 								</p>
 								<div className="buyline">
@@ -327,8 +357,8 @@ export function LandingPage() {
 									))}
 								</span>
 								<span>
-									One instructor teaches each level, from the first video to the
-									last.
+									One instructor teaches each level, from the
+									first video to the last.
 								</span>
 							</p>
 						</div>
@@ -369,7 +399,12 @@ export function LandingPage() {
 								/>
 							</div>
 							<div className="who">
-								<img src={mock.photo} alt="" width="40" height="40" />
+								<img
+									src={mock.photo}
+									alt=""
+									width="40"
+									height="40"
+								/>
 								<span>
 									<b>
 										Level {mock.level}: {mock.title}
@@ -400,16 +435,20 @@ export function LandingPage() {
 					<div className="wrap">
 						<ul>
 							<li>
-								<b>1,200+</b>families enrolled
+								<b>1,200+</b>
+								families enrolled
 							</li>
 							<li>
-								<b>Learn anywhere</b>GCC, Europe, the Americas and Asia
+								<b>Learn anywhere</b>
+								GCC, Europe, the Americas and Asia
 							</li>
 							<li>
-								<b>3 to 4 hours</b>of video in every course
+								<b>3 to 4 hours</b>
+								of video in every course
 							</li>
 							<li>
-								<b>Certificate</b>after 10 modules
+								<b>Certificate</b>
+								after 10 modules
 							</li>
 						</ul>
 					</div>
@@ -420,8 +459,8 @@ export function LandingPage() {
 						<div className="sec-head">
 							<h2>Choose a level</h2>
 							<p>
-								Each level covers three school years. Every level costs the
-								same, in either language.
+								Each level covers three school years. Every
+								level costs the same, in either language.
 							</p>
 						</div>
 						<div className="cards">
@@ -466,7 +505,8 @@ export function LandingPage() {
 													loading="lazy"
 												/>
 												<span>
-													For {c.gradeLabel}, taught by {c.teacher}
+													For {c.gradeLabel}, taught
+													by {c.teacher}
 												</span>
 											</p>
 											<div className="tags">
@@ -476,27 +516,38 @@ export function LandingPage() {
 															<span>
 																<Icon id="i-book" />
 																{s.moduleCount}{" "}
-																{s.moduleCount === 1 ? "module" : "modules"}
+																{s.moduleCount ===
+																1
+																	? "module"
+																	: "modules"}
 															</span>
 														)}
 														{s.videoCount > 0 && (
 															<span>
 																<Icon id="i-video" />
 																{s.videoCount}{" "}
-																{s.videoCount === 1 ? "video" : "videos"}
+																{s.videoCount ===
+																1
+																	? "video"
+																	: "videos"}
 															</span>
 														)}
 														{s.durationLabel && (
 															<span>
 																<Icon id="i-clock" />
-																{s.durationLabel}
+																{
+																	s.durationLabel
+																}
 															</span>
 														)}
 														{s.quizCount > 0 && (
 															<span>
 																<Icon id="i-quiz" />
 																{s.quizCount}{" "}
-																{s.quizCount === 1 ? "quiz" : "quizzes"}
+																{s.quizCount ===
+																1
+																	? "quiz"
+																	: "quizzes"}
 															</span>
 														)}
 													</>
@@ -521,14 +572,22 @@ export function LandingPage() {
 											<button
 												type="button"
 												className="btn btn-quiet btn-sm"
-												onClick={() => onCard(c.id, c.level, "course")}
+												onClick={() =>
+													onCard(
+														c.id,
+														c.level,
+														"course",
+													)
+												}
 											>
 												View course
 											</button>
 											<button
 												type="button"
 												className="btn btn-primary btn-sm"
-												onClick={() => onCard(c.id, c.level, "buy")}
+												onClick={() =>
+													onCard(c.id, c.level, "buy")
+												}
 											>
 												Enroll
 											</button>
@@ -558,13 +617,16 @@ export function LandingPage() {
 											: "Buy their courses together."}
 									</h3>
 									<p>
-										Pick the levels you need. Brothers and sisters in the same
-										level can share one course.
+										Pick the levels you need. Brothers and
+										sisters in the same level can share one
+										course.
 									</p>
 								</div>
 							</div>
 							<fieldset className="b-pick">
-								<legend className="sr">Courses in your bundle</legend>
+								<legend className="sr">
+									Courses in your bundle
+								</legend>
 								{COURSES.map((c) => (
 									<label key={c.id}>
 										<input
@@ -573,7 +635,10 @@ export function LandingPage() {
 											onChange={() =>
 												setBundleIds((ids) =>
 													ids.includes(c.id)
-														? ids.filter((x) => x !== c.id)
+														? ids.filter(
+																(x) =>
+																	x !== c.id,
+															)
 														: [...ids, c.id],
 												)
 											}
@@ -591,14 +656,17 @@ export function LandingPage() {
 								<div className="b-sum" aria-live="polite">
 									{bundleReady ? (
 										<>
-											<span className="price">{inr(total)}</span> for{" "}
-											{picked.length} courses
+											<span className="price">
+												{inr(total)}
+											</span>{" "}
+											for {picked.length} courses
 											{full > total && (
 												<>
 													<br />
 													<s>{inr(full)}</s>
 													<span className="save">
-														You save {inr(full - total)}
+														You save{" "}
+														{inr(full - total)}
 													</span>
 												</>
 											)}
@@ -620,9 +688,13 @@ export function LandingPage() {
 												)
 											: undefined
 									}
-									aria-disabled={bundleReady ? undefined : true}
+									aria-disabled={
+										bundleReady ? undefined : true
+									}
 									data-ev="bundle_enrol_click"
-									data-level={picked.map((c) => c.level).join("+")}
+									data-level={picked
+										.map((c) => c.level)
+										.join("+")}
 								>
 									Enroll in the bundle
 								</a>
@@ -634,7 +706,11 @@ export function LandingPage() {
 				<section id="course" aria-labelledby="d-title">
 					<div className="d-head">
 						<div className="wrap">
-							<div className="lvsw" role="tablist" aria-label="Course level">
+							<div
+								className="lvsw"
+								role="tablist"
+								aria-label="Course level"
+							>
 								{COURSES.map((x) => (
 									<button
 										key={x.id}
@@ -643,8 +719,12 @@ export function LandingPage() {
 										aria-selected={x.id === course.id}
 										onClick={() => {
 											selectCourse(x.id);
-											track("level_switch", { level: x.level });
-											trackMetaEvent({ event: "ViewContent" });
+											track("level_switch", {
+												level: x.level,
+											});
+											trackMetaEvent({
+												event: "ViewContent",
+											});
 										}}
 									>
 										Level {x.level}
@@ -653,7 +733,8 @@ export function LandingPage() {
 								))}
 							</div>
 							<h2 id="d-title">
-								Financial Literacy Level {course.level}: {course.title}
+								Financial Literacy Level {course.level}:{" "}
+								{course.title}
 							</h2>
 							<p className="blurb">{course.blurb}</p>
 							<div className="d-facts">
@@ -716,18 +797,25 @@ export function LandingPage() {
 														disabled={comingSoon}
 														onChange={() => {
 															setLang(l);
-															track("language_selected", {
-																language: l,
-																level: course.level,
-															});
+															track(
+																"language_selected",
+																{
+																	language: l,
+																	level: course.level,
+																},
+															);
 														}}
 													/>
 													<span>
 														{l}
 														{comingSoon ? (
-															<small>Coming soon</small>
+															<small>
+																Coming soon
+															</small>
 														) : (
-															<small lang="ml">മലയാളം</small>
+															<small lang="ml">
+																മലയാളം
+															</small>
 														)}
 													</span>
 												</label>
@@ -736,7 +824,11 @@ export function LandingPage() {
 									</fieldset>
 									<a
 										className="btn btn-primary btn-block"
-										href={paymentLink([course.id], "IN", search)}
+										href={paymentLink(
+											[course.id],
+											"IN",
+											search,
+										)}
 										data-ev="enrol_click"
 										data-level={course.level}
 									>
@@ -756,12 +848,19 @@ export function LandingPage() {
 										Ask a question
 									</a>
 									<p className="fine">
-										One-time payment with 2 years of access. Purchases are
-										non-refundable (<a href="/policies#refunds">policy</a>).
+										One-time payment with 2 years of access.
+										Purchases are non-refundable (
+										<a href="/policies#refunds">policy</a>
+										).
 									</p>
 									<div className="incl">
 										<p>This course includes</p>
-										<ul style={{ display: "grid", gap: 10 }}>
+										<ul
+											style={{
+												display: "grid",
+												gap: 10,
+											}}
+										>
 											{INCLUDED.map((item) => (
 												<li key={item.text}>
 													<Icon id={item.icon} />
@@ -802,20 +901,27 @@ export function LandingPage() {
 											<li className="has-l" key={m}>
 												<details open={i === 0}>
 													<summary>
-														<span className="mn">{i + 1}</span>
+														<span className="mn">
+															{i + 1}
+														</span>
 														<span>{m}</span>
 														<span className="mx">
 															Lessons
-															<Icon id="i-chev" className="ic chev" />
+															<Icon
+																id="i-chev"
+																className="ic chev"
+															/>
 														</span>
 													</summary>
 													<ul className="lsn">
-														{course.lessons[i].map((l) => (
-															<li key={l}>
-																<Icon id="i-play" />
-																{l}
-															</li>
-														))}
+														{course.lessons[i].map(
+															(l) => (
+																<li key={l}>
+																	<Icon id="i-play" />
+																	{l}
+																</li>
+															),
+														)}
 														<li>
 															<Icon id="i-quiz" />
 															Module quiz
@@ -825,7 +931,9 @@ export function LandingPage() {
 											</li>
 										) : (
 											<li key={m}>
-												<span className="mn">{i + 1}</span>
+												<span className="mn">
+													{i + 1}
+												</span>
 												<span>{m}</span>
 												<span className="mx">
 													<Icon id="i-quiz" />
@@ -841,7 +949,9 @@ export function LandingPage() {
 									aria-expanded={showAll}
 									onClick={() => setShowAll((v) => !v)}
 								>
-									{showAll ? "Show fewer modules" : "Show all 10 modules"}
+									{showAll
+										? "Show fewer modules"
+										: "Show all 10 modules"}
 								</button>
 							</div>
 							<div>
@@ -858,7 +968,9 @@ export function LandingPage() {
 									/>
 									<div>
 										<b>{course.teacher}</b>
-										<small>Finquo Junior Master Mentor</small>
+										<small>
+											Finquo Junior Master Mentor
+										</small>
 										<p>{course.bio}</p>
 									</div>
 								</div>
@@ -867,8 +979,8 @@ export function LandingPage() {
 								<h3>What you need</h3>
 								<ul className="req">
 									<li>
-										<Icon id="i-check" />A phone, tablet or computer with
-										internet
+										<Icon id="i-check" />A phone, tablet or
+										computer with internet
 									</li>
 									<li>
 										<Icon id="i-check" />
@@ -885,8 +997,8 @@ export function LandingPage() {
 						<div className="sec-head">
 							<h2>See inside the course</h2>
 							<p>
-								What your child sees in each lesson, and the report you get
-								after every module.
+								What your child sees in each lesson, and the
+								report you get after every module.
 							</p>
 						</div>
 						<div className="shots">
@@ -924,8 +1036,8 @@ export function LandingPage() {
 						<div className="sec-head">
 							<h2>How the course works</h2>
 							<p>
-								The same simple path in every level, so your child always knows
-								what comes next.
+								The same simple path in every level, so your
+								child always knows what comes next.
 							</p>
 						</div>
 						<div className="how-grid">
@@ -937,38 +1049,42 @@ export function LandingPage() {
 									height="689"
 									loading="lazy"
 								/>
-								<figcaption>a report for you after every module</figcaption>
+								<figcaption>
+									a report for you after every module
+								</figcaption>
 							</figure>
 							<ol className="steps">
 								<li className="step">
 									<span className="n">1</span>
 									<h3>Enroll and get a login</h3>
 									<p>
-										Pick the level and language. We share your child's login
-										after you enroll.
+										Pick the level and language. We share
+										your child's login after you enroll.
 									</p>
 								</li>
 								<li className="step">
 									<span className="n">2</span>
 									<h3>Watch the lessons</h3>
 									<p>
-										5 to 6 short videos in each module, with real-life examples.
+										5 to 6 short videos in each module, with
+										real-life examples.
 									</p>
 								</li>
 								<li className="step">
 									<span className="n">3</span>
 									<h3>Pass the module quiz</h3>
 									<p>
-										5 questions at the end of each module. A score of 4 unlocks
-										the next one, and parents get a report.
+										5 questions at the end of each module. A
+										score of 4 unlocks the next one, and
+										parents get a report.
 									</p>
 								</li>
 								<li className="step">
 									<span className="n">4</span>
 									<h3>Earn the certificate</h3>
 									<p>
-										Finish all 10 modules to receive a Finquo Junior
-										certificate.
+										Finish all 10 modules to receive a
+										Finquo Junior certificate.
 									</p>
 								</li>
 							</ol>
@@ -976,21 +1092,23 @@ export function LandingPage() {
 						<ul className="rules">
 							<li>
 								<Icon id="i-lock" />
-								On a first watch, the video can't be skipped ahead. Rewinding is
-								always allowed.
+								On a first watch, the video can't be skipped
+								ahead. Rewinding is always allowed.
 							</li>
 							<li>
 								<Icon id="i-retry" />
-								Quizzes can be retried, and correct answers are kept.
+								Quizzes can be retried, and correct answers are
+								kept.
 							</li>
 							<li>
 								<Icon id="i-device" />
-								Works on phone, tablet or laptop in any country, with speed and
-								quality controls for slow data.
+								Works on phone, tablet or laptop in any country,
+								with speed and quality controls for slow data.
 							</li>
 							<li>
 								<Icon id="i-report" />
-								Parents get a progress report every time a module is finished.
+								Parents get a progress report every time a
+								module is finished.
 							</li>
 						</ul>
 					</div>
@@ -1001,8 +1119,8 @@ export function LandingPage() {
 						<div className="sec-head">
 							<h2>Meet the instructors</h2>
 							<p>
-								One instructor teaches each level, from the first video to the
-								last.
+								One instructor teaches each level, from the
+								first video to the last.
 							</p>
 						</div>
 						<div className="teachers">
@@ -1023,10 +1141,13 @@ export function LandingPage() {
 										/>
 									</div>
 									<div className="t-in">
-										<span className="t-lv">Level {c.level}</span>
+										<span className="t-lv">
+											Level {c.level}
+										</span>
 										<b>{c.teacher}</b>
 										<small>
-											Teaches Level {c.level}, {c.gradeLabel}
+											Teaches Level {c.level},{" "}
+											{c.gradeLabel}
 										</small>
 										<p>{c.bio}</p>
 									</div>
@@ -1041,8 +1162,8 @@ export function LandingPage() {
 						<div className="sec-head">
 							<h2>Recorded course or live classes?</h2>
 							<p>
-								Both are run by the Finquo Junior team. The recorded course is
-								the easiest place to start.
+								Both are run by the Finquo Junior team. The
+								recorded course is the easiest place to start.
 							</p>
 						</div>
 						<div className="compare">
@@ -1051,7 +1172,9 @@ export function LandingPage() {
 								<h3>Recorded course</h3>
 								<div className="pricebox">
 									<div className="row">
-										<span className="price">{PRICE_LABEL}</span>
+										<span className="price">
+											{PRICE_LABEL}
+										</span>
 										<span className="gst">incl. GST</span>
 									</div>
 								</div>
@@ -1085,7 +1208,10 @@ export function LandingPage() {
 										<dd>Yes</dd>
 									</div>
 								</dl>
-								<a className="btn btn-primary btn-block" href="#courses">
+								<a
+									className="btn btn-primary btn-block"
+									href="#courses"
+								>
 									Choose a level
 								</a>
 							</article>
@@ -1137,11 +1263,12 @@ export function LandingPage() {
 						<div className="sec-head">
 							<h2>What parents say</h2>
 							<p>
-								Families who have learned with Finquo Junior, in their own
-								words.
+								Families who have learned with Finquo Junior, in
+								their own words.
 							</p>
 							<p className="rv-src">
-								These families learned in our live 1-on-1 programme.
+								These families learned in our live 1-on-1
+								programme.
 							</p>
 						</div>
 						<figure className="review">
@@ -1209,31 +1336,40 @@ export function LandingPage() {
 						</div>
 						<div className="faq">
 							<details>
-								<summary>Which level should my child take?</summary>
+								<summary>
+									Which level should my child take?
+								</summary>
 								<p>
-									Level 1 is for Grade 4 to 6, Level 2 for Grade 7 to 9 and
-									Level 3 for Grade 10 to 12. Tap your child's grade at the top
-									of the page to see the right course.
+									Level 1 is for Grade 4 to 6, Level 2 for
+									Grade 7 to 9 and Level 3 for Grade 10 to 12.
+									Tap your child's grade at the top of the
+									page to see the right course.
 								</p>
 							</details>
 							<details>
 								<summary>How much does a course cost?</summary>
 								<p>
-									The regular price is {ORIGINAL_PRICE_LABEL} + GST per course.
-									The offer price is {PRICE_LABEL} per course, including GST.
+									The regular price is {ORIGINAL_PRICE_LABEL}{" "}
+									+ GST per course. The offer price is{" "}
+									{PRICE_LABEL} per course, including GST.
 									{SAME_PRICE &&
 										" It's the same for every level and both languages."}
 								</p>
 							</details>
 							<details>
-								<summary>Is the price the same in every country?</summary>
+								<summary>
+									Is the price the same in every country?
+								</summary>
 								<p>
-									Yes. The price is the same wherever you live, for every level
-									and both languages.
+									Yes. The price is the same wherever you
+									live, for every level and both languages.
 								</p>
 							</details>
 							<details>
-								<summary>Is there a discount for more than one course?</summary>
+								<summary>
+									Is there a discount for more than one
+									course?
+								</summary>
 								<p>
 									{BUNDLE_OFFER
 										? `Yes. Buy courses together and get ${BUNDLE_OFFER}, for example one level for each child.`
@@ -1242,40 +1378,50 @@ export function LandingPage() {
 								</p>
 							</details>
 							<details>
-								<summary>Can brothers and sisters share one course?</summary>
+								<summary>
+									Can brothers and sisters share one course?
+								</summary>
 								<p>
-									Yes. Brothers and sisters can share one purchase of a course.
+									Yes. Brothers and sisters can share one
+									purchase of a course.
 								</p>
 							</details>
 							<details>
 								<summary>How long do we have access?</summary>
 								<p>
-									2 years from the day you enroll. Your child can rewatch any
-									video during that time.
+									2 years from the day you enroll. Your child
+									can rewatch any video during that time.
 								</p>
 							</details>
 							<details>
 								<summary>How long are the videos?</summary>
 								<p>
-									Each course has 3 to 4 hours of video, split into 5 to 6 short
-									videos per module.
+									Each course has 3 to 4 hours of video, split
+									into 5 to 6 short videos per module.
 								</p>
 							</details>
 							<details>
 								<summary>
-									Is the Malayalam course the same as the English one?
+									Is the Malayalam course the same as the
+									English one?
 								</summary>
 								<p>
-									Yes. Both have the same 10 modules, quizzes and certificate.
-									Choose the language your child understands best.
+									Yes. Both have the same 10 modules, quizzes
+									and certificate. Choose the language your
+									child understands best.
 								</p>
 							</details>
 							<details>
 								<summary>Are the classes live?</summary>
 								<p>
-									No. These are recorded courses, so your child can learn any
-									time. For weekly live 1-on-1 classes with a mentor, see our{" "}
-									<a href="https://finquo.ai" target="_blank" rel="noopener">
+									No. These are recorded courses, so your
+									child can learn any time. For weekly live
+									1-on-1 classes with a mentor, see our{" "}
+									<a
+										href="https://finquo.ai"
+										target="_blank"
+										rel="noopener"
+									>
 										live programme
 									</a>
 									.
@@ -1284,38 +1430,46 @@ export function LandingPage() {
 							<details>
 								<summary>How do the quizzes work?</summary>
 								<p>
-									Each module ends with 5 questions. A score of 4 unlocks the
-									next module. Your child can retry, and their correct answers
-									are kept.
+									Each module ends with 5 questions. A score
+									of 4 unlocks the next module. Your child can
+									retry, and their correct answers are kept.
 								</p>
 							</details>
 							<details>
 								<summary>Will parents see progress?</summary>
 								<p>
-									Yes. Parents get a report each time their child finishes a
-									module.
+									Yes. Parents get a report each time their
+									child finishes a module.
 								</p>
 							</details>
 							<details>
-								<summary>Will my child get a certificate?</summary>
+								<summary>
+									Will my child get a certificate?
+								</summary>
 								<p>
-									Yes. After finishing all 10 modules and passing every quiz,
-									your child receives a Finquo Junior certificate.
+									Yes. After finishing all 10 modules and
+									passing every quiz, your child receives a
+									Finquo Junior certificate.
 								</p>
 							</details>
 							<details>
 								<summary>Can I get a refund?</summary>
 								<p>
-									No. Course purchases are non-refundable, so please check the
-									curriculum and ask us any questions before you enroll. See our{" "}
-									<a href="/policies#refunds">refund policy</a>.
+									No. Course purchases are non-refundable, so
+									please check the curriculum and ask us any
+									questions before you enroll. See our{" "}
+									<a href="/policies#refunds">
+										refund policy
+									</a>
+									.
 								</p>
 							</details>
 							<details>
 								<summary>What do we need to start?</summary>
 								<p>
-									Any phone, tablet or computer with internet. After you enroll,
-									your child gets a login and can start straight away.
+									Any phone, tablet or computer with internet.
+									After you enroll, your child gets a login
+									and can start straight away.
 								</p>
 							</details>
 							<details>
@@ -1330,8 +1484,15 @@ export function LandingPage() {
 									>
 										WhatsApp
 									</a>
-									, call <a href="tel:+919745001121">+91 97450 01121</a>, or
-									email <a href="mailto:info@finquo.ai">info@finquo.ai</a>.
+									, call{" "}
+									<a href="tel:+919745001121">
+										+91 97450 01121
+									</a>
+									, or email{" "}
+									<a href="mailto:info@finquo.ai">
+										info@finquo.ai
+									</a>
+									.
 								</p>
 							</details>
 						</div>
@@ -1346,8 +1507,8 @@ export function LandingPage() {
 						<div>
 							<h2>Start with the right level today.</h2>
 							<p>
-								{PRICE_LABEL} per course, including GST. One payment, 2 years of
-								access, no subscription.
+								{PRICE_LABEL} per course, including GST. One
+								payment, 2 years of access, no subscription.
 							</p>
 						</div>
 						<div className="btns">
@@ -1374,15 +1535,22 @@ export function LandingPage() {
 					<div className="cols">
 						<div>
 							<Brand />
-							<p style={{ marginTop: 14, maxWidth: "38ch" }}>
-								Recorded financial literacy courses for Grade 4 to 12, in
-								English and Malayalam.
+							<p
+								style={{
+									marginTop: 14,
+									maxWidth: "38ch",
+								}}
+							>
+								Recorded financial literacy courses for Grade 4
+								to 12, in English and Malayalam.
 							</p>
 						</div>
 						<div>
 							<h4>Contact</h4>
 							<p>
-								<a href={`mailto:${socials.email}`}>{socials.email}</a>
+								<a href={`mailto:${socials.email}`}>
+									{socials.email}
+								</a>
 							</p>
 							<p>Phone and WhatsApp</p>
 							<p>
@@ -1395,7 +1563,11 @@ export function LandingPage() {
 						<div>
 							<h4>More from Finquo</h4>
 							<p>
-								<a href={socials.website} target="_blank" rel="noopener">
+								<a
+									href={socials.website}
+									target="_blank"
+									rel="noopener"
+								>
 									Live 1-on-1 programme
 								</a>
 							</p>
@@ -1418,21 +1590,34 @@ export function LandingPage() {
 								</a>
 							</p>
 							<p>
-								<a href={socials.instagram} target="_blank" rel="noopener">
+								<a
+									href={socials.instagram}
+									target="_blank"
+									rel="noopener"
+								>
 									Instagram
 								</a>
 							</p>
 							<p>
-								<a href={socials.youtube} target="_blank" rel="noopener">
+								<a
+									href={socials.youtube}
+									target="_blank"
+									rel="noopener"
+								>
 									YouTube
 								</a>
 							</p>
 						</div>
 					</div>
 					<p className="legal">
-						© 2026 FinQuo Versity And Edutech Private Limited. All rights
-						reserved.{" "}
-						<a href="/policies" style={{ textDecoration: "underline" }}>
+						© 2026 FinQuo Versity And Edutech Private Limited. All
+						rights reserved.{" "}
+						<a
+							href="/policies"
+							style={{
+								textDecoration: "underline",
+							}}
+						>
 							Terms, privacy and refund policy
 						</a>
 					</p>
@@ -1447,7 +1632,11 @@ export function LandingPage() {
 					<b>{inr(coursePrice(course.id).payable)}</b>{" "}
 					<span className="gst">incl. GST</span>
 				</div>
-				<a className="btn btn-primary" href="#buy" onClick={goTo("buy")}>
+				<a
+					className="btn btn-primary"
+					href="#buy"
+					onClick={goTo("buy")}
+				>
 					Enroll
 				</a>
 			</div>

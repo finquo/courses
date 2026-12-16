@@ -225,40 +225,35 @@ export type Testimonial = {
 // The first one is shown large.
 export const TESTIMONIALS: Testimonial[] = [
 	{
-		quote:
-			"Finquo Junior is a great initiative, and I honestly couldn't find any negatives in the program.",
+		quote: "Finquo Junior is a great initiative, and I honestly couldn't find any negatives in the program.",
 		name: "Parent of Nishan KP",
 		detail: "Grade 10",
 		stars: 5,
 		photo: "/reviews/nishan.jpg",
 	},
 	{
-		quote:
-			"I've been attending Finquo Junior's financial literacy classes, and honestly, I've learned a lot of interesting stuff. We've covered the 50-30-20 rule, budgeting, expenses, income, and more that I can actually use day to day. I really enjoy the classes because they make money stuff simple and interesting.",
+		quote: "I've been attending Finquo Junior's financial literacy classes, and honestly, I've learned a lot of interesting stuff. We've covered the 50-30-20 rule, budgeting, expenses, income, and more that I can actually use day to day. I really enjoy the classes because they make money stuff simple and interesting.",
 		name: "Aditi Satheesh",
 		detail: "Grade 4",
 		stars: 5,
 		photo: "/reviews/aditi.jpg",
 	},
 	{
-		quote:
-			"I loved this program. They did a fantastic job of breaking down complex topics like budgeting, income, and expenses into simple, easy to understand lessons. The skills I learned really boosted my confidence in making smart financial decisions for the future",
+		quote: "I loved this program. They did a fantastic job of breaking down complex topics like budgeting, income, and expenses into simple, easy to understand lessons. The skills I learned really boosted my confidence in making smart financial decisions for the future",
 		name: "Manha",
 		detail: "Finquo Junior student",
 		stars: 5,
 		photo: "/reviews/manha.jpg",
 	},
 	{
-		quote:
-			"The online classes were very informative and engaging. The teacher explained each topic clearly and made the sessions interesting and easy to understand. I learned many new and useful things throughout the course. Overall, it was a wonderful and enriching learning experience.",
+		quote: "The online classes were very informative and engaging. The teacher explained each topic clearly and made the sessions interesting and easy to understand. I learned many new and useful things throughout the course. Overall, it was a wonderful and enriching learning experience.",
 		name: "Insha Kadeeja",
 		detail: "Finquo Junior student",
 		stars: 5,
 		photo: "/reviews/insha.jpg",
 	},
 	{
-		quote:
-			"Finquo junior brought interest in financial literacy for me. I learnt a lot about banking, budgeting, earning and spending. The mentors teach in a really friendly way. Before attending these classes I didn't know a lot of ways of spending and earning money. These sessions will always be useful for me in the future or even now. Now, when we take lessons in school about these topics I will know it because I took sessions of finquo junior.",
+		quote: "Finquo junior brought interest in financial literacy for me. I learnt a lot about banking, budgeting, earning and spending. The mentors teach in a really friendly way. Before attending these classes I didn't know a lot of ways of spending and earning money. These sessions will always be useful for me in the future or even now. Now, when we take lessons in school about these topics I will know it because I took sessions of finquo junior.",
 		name: "Zoha",
 		detail: "Finquo Junior student",
 		stars: 5,

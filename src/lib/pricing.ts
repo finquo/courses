@@ -25,7 +25,10 @@ export function quote(ids: readonly CourseId[]) {
 		amount += pricing.courses[id]?.amount.IN;
 		original += pricing.courses[id]?.originalAmount.IN;
 	}
-	return { payable: amount * (1 - discountFor(ids.length) / 100), original };
+	return {
+		payable: amount * (1 - discountFor(ids.length) / 100),
+		original,
+	};
 }
 
 /** What one course costs when bought alone. */
