@@ -6,7 +6,7 @@ import { z } from "zod";
 import { appOrigin } from "@/lib/app-url";
 
 const file = "src/meta-pixel.ts";
-const url = `${appOrigin(process.env.NEXT_PUBLIC_APP_DOMAIN)}/api/meta/event/get`;
+const url = `${appOrigin(process.env.NEXT_PUBLIC_APP_DOMAIN)}/api/meta/events/get`;
 const schema = z.object({ pixelId: z.string().min(1) });
 
 function fail(reason: string): never {

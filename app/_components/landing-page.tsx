@@ -13,6 +13,7 @@ import {
 	waLink,
 } from "@/lib/constants";
 import { COURSE_IDS, type CourseId } from "@/lib/course-ids";
+import { trackMetaEvent } from "@/lib/meta-events";
 import {
 	BUNDLE_OFFER,
 	coursePrice,
@@ -157,10 +158,19 @@ export function LandingPage() {
 		const onClick = (e: MouseEvent) => {
 			const el = (e.target as Element).closest<HTMLElement>("[data-ev]");
 			if (!el?.dataset.ev) return;
-			track(el.dataset.ev, {
+			const ev = el.dataset.ev;
+			track(ev, {
 				level: el.dataset.level ?? String(course.level),
 				language: lang,
 			});
+			if (
+				ev === "enrol_click" ||
+				(ev === "bundle_enrol_click" && !el.hasAttribute("aria-disabled"))
+			) {
+				trackMetaEvent({ event: "InitiateCheckout" });
+			} else if (ev === "whatsapp_click") {
+				trackMetaEvent({ event: "Contact" });
+			}
 		};
 		document.addEventListener("click", onClick);
 		return () => document.removeEventListener("click", onClick);
@@ -183,6 +193,9 @@ export function LandingPage() {
 		selectCourse(id);
 		track(target === "course" ? "course_card_view" : "course_card_enrol", {
 			level,
+		});
+		trackMetaEvent({
+			event: target === "course" ? "ViewContent" : "AddToCart",
 		});
 		window.setTimeout(() => scrollToId(target), 50);
 	};
@@ -579,6 +592,7 @@ export function LandingPage() {
 										onClick={() => {
 											selectCourse(x.id);
 											track("level_switch", { level: x.level });
+											trackMetaEvent({ event: "ViewContent" });
 										}}
 									>
 										Level {x.level}
