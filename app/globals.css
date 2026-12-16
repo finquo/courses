@@ -1779,6 +1779,32 @@ footer .legal {
 	min-height: 46px;
 }
 
+/* Floating WhatsApp button */
+.wa-float {
+	position: fixed;
+	right: 16px;
+	bottom: calc(84px + env(safe-area-inset-bottom));
+	z-index: 59;
+	display: grid;
+	place-items: center;
+	width: 56px;
+	height: 56px;
+	border-radius: 999px;
+	background: #25d366;
+	color: #fff;
+	box-shadow: 0 10px 26px rgba(26, 22, 64, 0.22);
+	text-decoration: none;
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.wa-float:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 14px 30px rgba(26, 22, 64, 0.28);
+}
+.wa-float .ic {
+	width: 28px;
+	height: 28px;
+}
+
 @media (min-width: 600px) {
 	.proof ul {
 		grid-template-columns: repeat(4, 1fr);
@@ -1985,6 +2011,10 @@ footer .legal {
 	}
 	.sticky {
 		display: none;
+	}
+	.wa-float {
+		right: 24px;
+		bottom: 24px;
 	}
 	footer {
 		padding-bottom: 40px;

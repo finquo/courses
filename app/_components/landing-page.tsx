@@ -6,6 +6,7 @@ import {
 	INCLUDED,
 	PHOTO_SLOTS,
 	PRODUCT_SHOTS,
+	STAFF_WHATSAPP_NUMBER,
 	socials,
 	TESTIMONIALS,
 	type Testimonial,
@@ -17,6 +18,7 @@ import { trackMetaEvent } from "@/lib/meta-events";
 import {
 	BUNDLE_OFFER,
 	coursePrice,
+	courseStats,
 	inr,
 	ORIGINAL_PRICE_LABEL,
 	PRICE_LABEL,
@@ -200,6 +202,19 @@ export function LandingPage() {
 		window.setTimeout(() => scrollToId(target), 50);
 	};
 
+	const stats = courseStats(course.id);
+	const courseSummaryParts = [
+		stats.moduleCount > 0
+			? `${stats.moduleCount} ${stats.moduleCount === 1 ? "module" : "modules"}`
+			: null,
+		stats.videoCount > 0
+			? `${stats.videoCount} ${stats.videoCount === 1 ? "video" : "videos"}`
+			: null,
+		stats.durationLabel,
+		stats.quizCount > 0
+			? `${stats.quizCount} ${stats.quizCount === 1 ? "quiz" : "quizzes"}`
+			: null,
+	].filter((part): part is string => Boolean(part));
 	const picked = COURSES.filter((c) => bundleIds.includes(c.id));
 	const total = quote(picked.map((c) => c.id)).payable;
 	// What the same courses cost bought one at a time.
@@ -410,80 +425,117 @@ export function LandingPage() {
 							</p>
 						</div>
 						<div className="cards">
-							{COURSES.map((c) => (
-								<article
-									key={c.id}
-									className={`card ${c.id === course.id ? "sel" : ""}`}
-								>
-									<div
-										className="cover"
-										style={levelVars(c.color, c.on)}
-										aria-hidden="true"
+							{COURSES.map((c) => {
+								const s = courseStats(c.id);
+								const hasStats =
+									s.moduleCount > 0 ||
+									s.videoCount > 0 ||
+									Boolean(s.durationLabel) ||
+									s.quizCount > 0;
+								return (
+									<article
+										key={c.id}
+										className={`card ${c.id === course.id ? "sel" : ""}`}
 									>
-										<img
-											className="ph"
-											src={c.cover}
-											alt=""
-											width="960"
-											height="539"
-											loading="lazy"
-										/>
-										<small>Level {c.level}</small>
-										<b>{c.title}</b>
-									</div>
-									<div className="card-body">
-										<h3>
-											Level {c.level}: {c.title}
-										</h3>
-										<p className="for">
+										<div
+											className="cover"
+											style={levelVars(c.color, c.on)}
+											aria-hidden="true"
+										>
 											<img
-												src={c.photo}
+												className="ph"
+												src={c.cover}
 												alt=""
-												width="36"
-												height="36"
+												width="960"
+												height="539"
 												loading="lazy"
 											/>
-											<span>
-												For {c.gradeLabel}, taught by {c.teacher}
-											</span>
-										</p>
-										<div className="tags">
-											<span>
-												<Icon id="i-book" />
-												10 modules
-											</span>
-											<span>
-												<Icon id="i-clock" />3 to 4 hours
-											</span>
-											<span>
-												<Icon id="i-report" />
-												Parent reports
-											</span>
-											<span>
-												<Icon id="i-globe" />
-												English or Malayalam
-											</span>
+											<small>Level {c.level}</small>
+											<b>{c.title}</b>
 										</div>
-										<PriceBox id={c.id} />
-									</div>
-									<div className="card-acts">
-										<button
-											type="button"
-											className="btn btn-quiet btn-sm"
-											onClick={() => onCard(c.id, c.level, "course")}
-										>
-											View course
-										</button>
-										<button
-											type="button"
-											className="btn btn-primary btn-sm"
-											onClick={() => onCard(c.id, c.level, "buy")}
-										>
-											Enroll
-										</button>
-									</div>
-								</article>
-							))}
+										<div className="card-body">
+											<h3>
+												Level {c.level}: {c.title}
+											</h3>
+											<p className="for">
+												<img
+													src={c.photo}
+													alt=""
+													width="36"
+													height="36"
+													loading="lazy"
+												/>
+												<span>
+													For {c.gradeLabel}, taught by {c.teacher}
+												</span>
+											</p>
+											<div className="tags">
+												{hasStats ? (
+													<>
+														{s.moduleCount > 0 && (
+															<span>
+																<Icon id="i-book" />
+																{s.moduleCount}{" "}
+																{s.moduleCount === 1 ? "module" : "modules"}
+															</span>
+														)}
+														{s.videoCount > 0 && (
+															<span>
+																<Icon id="i-video" />
+																{s.videoCount}{" "}
+																{s.videoCount === 1 ? "video" : "videos"}
+															</span>
+														)}
+														{s.durationLabel && (
+															<span>
+																<Icon id="i-clock" />
+																{s.durationLabel}
+															</span>
+														)}
+														{s.quizCount > 0 && (
+															<span>
+																<Icon id="i-quiz" />
+																{s.quizCount}{" "}
+																{s.quizCount === 1 ? "quiz" : "quizzes"}
+															</span>
+														)}
+													</>
+												) : (
+													<span>
+														<Icon id="i-clock" />
+														Coming soon
+													</span>
+												)}
+												<span>
+													<Icon id="i-report" />
+													Parent reports
+												</span>
+												<span>
+													<Icon id="i-globe" />
+													English or Malayalam
+												</span>
+											</div>
+											<PriceBox id={c.id} />
+										</div>
+										<div className="card-acts">
+											<button
+												type="button"
+												className="btn btn-quiet btn-sm"
+												onClick={() => onCard(c.id, c.level, "course")}
+											>
+												View course
+											</button>
+											<button
+												type="button"
+												className="btn btn-primary btn-sm"
+												onClick={() => onCard(c.id, c.level, "buy")}
+											>
+												Enroll
+											</button>
+										</div>
+									</article>
+								);
+							})}
 						</div>
 
 						<div className="bundle" id="bundle">
@@ -614,7 +666,11 @@ export function LandingPage() {
 								<span>
 									<Icon id="i-video" />
 									<span>
-										<b>10 modules</b>, 3 to 4 hours
+										{courseSummaryParts.length > 0 ? (
+											courseSummaryParts.join(" · ")
+										) : (
+											<b>Coming soon</b>
+										)}
 									</span>
 								</span>
 								<span>
@@ -733,8 +789,9 @@ export function LandingPage() {
 							<div>
 								<h3>Course content</h3>
 								<p className="c-meta">
-									10 modules, each with 5 to 6 short videos and a quiz. 3 to 4
-									hours of video in total.
+									{courseSummaryParts.length > 0
+										? `${courseSummaryParts.join(", ")} in total.`
+										: "Course content coming soon."}
 								</p>
 								<ol
 									key={course.id}
@@ -1394,6 +1451,21 @@ export function LandingPage() {
 					Enroll
 				</a>
 			</div>
+
+			<a
+				className="wa-float"
+				href={waLink(
+					"Hi Finquo Junior! I'd like to get more information about the recorded courses.",
+					STAFF_WHATSAPP_NUMBER,
+				)}
+				target="_blank"
+				rel="noopener"
+				aria-label="Chat with us on WhatsApp"
+				data-ev="whatsapp_click"
+			>
+				<Icon id="i-wa" />
+				<span className="sr">Chat with us on WhatsApp</span>
+			</a>
 		</>
 	);
 }

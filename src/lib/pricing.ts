@@ -22,8 +22,8 @@ export function quote(ids: readonly CourseId[]) {
 	let amount = 0;
 	let original = 0;
 	for (const id of ids) {
-		amount += pricing.courses[id].amount.IN;
-		original += pricing.courses[id].originalAmount.IN;
+		amount += pricing.courses[id]?.amount.IN;
+		original += pricing.courses[id]?.originalAmount.IN;
 	}
 	return { payable: amount * (1 - discountFor(ids.length) / 100), original };
 }
@@ -35,6 +35,29 @@ export function coursePrice(id: CourseId) {
 		payable,
 		original,
 		percentOff: Math.max(0, Math.round((1 - payable / original) * 100)),
+	};
+}
+
+/** Formats seconds into hours and minutes (e.g. "2h 15m" or "2 min"), or null when 0. */
+export function formatDuration(seconds: number): string | null {
+	if (seconds <= 0) return null;
+	const hours = Math.floor(seconds / 3600);
+	const minutes = Math.floor((seconds % 3600) / 60);
+	if (hours > 0 && minutes > 0) return `${hours}h ${minutes}m`;
+	if (hours > 0) return `${hours}h`;
+	if (minutes > 0) return `${minutes} min`;
+	return "< 1 min";
+}
+
+/** Module, video, duration and quiz stats from the app's course data. */
+export function courseStats(id: CourseId) {
+	const c = pricing.courses[id];
+	return {
+		moduleCount: c.moduleCount,
+		videoCount: c.videoCount,
+		totalDuration: c.totalDuration,
+		durationLabel: formatDuration(c.totalDuration),
+		quizCount: c.quizCount,
 	};
 }
 

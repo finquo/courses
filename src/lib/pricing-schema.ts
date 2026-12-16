@@ -10,7 +10,14 @@ const money = z
 export const pricingSchema = z.object({
 	courses: z.record(
 		z.enum(COURSE_IDS),
-		z.object({ amount: money, originalAmount: money }),
+		z.object({
+			amount: money,
+			originalAmount: money,
+			moduleCount: z.number().int().nonnegative(),
+			videoCount: z.number().int().nonnegative(),
+			totalDuration: z.number().nonnegative(),
+			quizCount: z.number().int().nonnegative(),
+		}),
 	),
 	allowCoupons: z.boolean(),
 	discounts: z.array(
