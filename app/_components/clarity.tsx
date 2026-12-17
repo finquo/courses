@@ -2,10 +2,10 @@
 
 import Script from "next/script";
 
-const CLARITY_ID = process.env.NEXT_PUBLIC_MICROSOFT_CLARITY_ID;
+const CLARITY_ID = process.env.NEXT_PUBLIC_MICROSOFT_CLARITY_ID ?? "zuc58vwn62";
 
 export default function Clarity() {
-	if (!CLARITY_ID) return null;
+	// if (!CLARITY_ID) return null;
 
 	return (
 		<Script id="microsoft-clarity" strategy="afterInteractive">{`
