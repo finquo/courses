@@ -12,5 +12,4 @@ tsconfig.tsbuildinfo
 env.d.ts
 
 src/data.json
-src/meta-pixel.ts
 *.ignore.*

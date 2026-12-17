@@ -8,7 +8,7 @@
 		"env": "varlock codegen",
 		"predev": "$npm_execpath run prebuild",
 		"dev": "vite dev --host",
-		"prebuild": "$npm_execpath scripts/fetch-pricing.ts && $npm_execpath scripts/fetch-meta-pixel.ts",
+		"prebuild": "$npm_execpath scripts/fetch-pricing.ts",
 		"build": "vite build",
 		"start": "vinext start"
 	},

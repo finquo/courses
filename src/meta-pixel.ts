@@ -1,0 +1,1 @@
+export const META_PIXEL_ID = "2502934296849118";
