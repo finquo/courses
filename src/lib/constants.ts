@@ -333,7 +333,6 @@ export const INCLUDED = [
 	{ icon: "i-report", text: "Parent report after each module" },
 	{ icon: "i-cert", text: "Certificate of completion" },
 	{ icon: "i-cal", text: "2 years of access" },
-	{ icon: "i-users", text: "Brothers and sisters can share it" },
 	{ icon: "i-device", text: "Phone, tablet or laptop" },
 ];
 

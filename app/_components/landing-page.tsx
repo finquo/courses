@@ -457,12 +457,12 @@ export function LandingPage() {
 								families enrolled
 							</li>
 							<li>
-								<b>Learn anywhere</b>
+								<b>Learn from anywhere</b>
 								GCC, Europe, the Americas and Asia
 							</li>
 							<li>
 								<b>3 to 4 hours</b>
-								of video in every course
+								of content in every course
 							</li>
 							<li>
 								<b>Certificate</b>
@@ -493,10 +493,10 @@ export function LandingPage() {
 									<article
 										key={c.id}
 										className={`card ${c.id === course.id ? "sel" : ""}`}
+										style={levelVars(c.color, c.on)}
 									>
 										<div
 											className="cover"
-											style={levelVars(c.color, c.on)}
 											aria-hidden="true"
 										>
 											<img
@@ -721,7 +721,11 @@ export function LandingPage() {
 					</div>
 				</section>
 
-				<section id="course" aria-labelledby="d-title">
+				<section
+					id="course"
+					aria-labelledby="d-title"
+					style={levelVars(course.color, course.on)}
+				>
 					<div className="d-head">
 						<div className="wrap">
 							<div
@@ -735,6 +739,7 @@ export function LandingPage() {
 										type="button"
 										role="tab"
 										aria-selected={x.id === course.id}
+										style={levelVars(x.color, x.on)}
 										onClick={() => {
 											selectCourse(x.id);
 											track("level_switch", {
@@ -795,12 +800,7 @@ export function LandingPage() {
 					</div>
 					<div className="wrap d-grid">
 						<aside className="d-aside">
-							<div
-								className="buy"
-								id="buy"
-								ref={buyRef}
-								style={levelVars(course.color)}
-							>
+							<div className="buy" id="buy" ref={buyRef}>
 								<div className="buy-top" />
 								<div className="buy-in">
 									<h3>
@@ -983,7 +983,6 @@ export function LandingPage() {
 								<div className="inst">
 									<img
 										className="av"
-										style={levelVars(course.color)}
 										src={course.photo}
 										alt=""
 										width="64"
