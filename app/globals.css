@@ -270,6 +270,68 @@ button {
 	background: var(--ink);
 	color: #fff;
 }
+.picker .buyline .btn-primary {
+	background: var(--lc, var(--primary));
+	color: var(--on, #fff);
+}
+.picker .buyline .btn-primary:hover {
+	background: color-mix(in srgb, var(--lc, var(--primary)) 88%, #000);
+}
+.grade-modal-backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 90;
+	display: grid;
+	place-items: center;
+	padding: 16px;
+}
+.grade-modal-dismiss {
+	position: absolute;
+	inset: 0;
+	border: 0;
+	background: rgba(26, 22, 64, 0.56);
+	backdrop-filter: blur(4px);
+	cursor: pointer;
+}
+.grade-modal {
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	max-width: 520px;
+	padding: 22px;
+	border-radius: var(--r-xl);
+	background: var(--paper);
+	box-shadow: var(--lift);
+}
+.grade-modal-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+.grade-modal-head h2 {
+	font-size: 20px;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+}
+.grade-modal-close {
+	width: 36px;
+	height: 36px;
+	border: 0;
+	border-radius: 50%;
+	background: var(--surface);
+	color: var(--ink);
+	font-size: 22px;
+	line-height: 1;
+	cursor: pointer;
+	display: grid;
+	place-items: center;
+}
+.grade-modal-sub {
+	margin-top: 6px;
+	font-size: 14.5px;
+	color: var(--muted);
+}
 .match {
 	display: flex;
 	align-items: center;
@@ -289,6 +351,14 @@ button {
 .match b {
 	color: var(--ink);
 	font-weight: 700;
+}
+.match-copy {
+	display: grid;
+	gap: 2px;
+}
+.match-copy small {
+	font-size: 13.5px;
+	color: var(--muted);
 }
 .buyline {
 	display: flex;
@@ -1823,6 +1893,13 @@ footer .legal {
 }
 .sticky .btn {
 	min-height: 46px;
+}
+.sticky .btn-primary {
+	background: var(--lc, var(--primary));
+	color: var(--on, #fff);
+}
+.sticky .btn-primary:hover {
+	background: color-mix(in srgb, var(--lc, var(--primary)) 88%, #000);
 }
 
 /* Floating WhatsApp button */

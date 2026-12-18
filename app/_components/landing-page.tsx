@@ -103,6 +103,7 @@ export function LandingPage() {
 	const [lang, setLang] = useState("Malayalam");
 	const [search, setSearch] = useState("");
 	const [grade, setGrade] = useState<number | null>(null);
+	const [gradeDialogOpen, setGradeDialogOpen] = useState(false);
 	const [showAll, setShowAll] = useState(false);
 	const [bundleIds, setBundleIds] = useState<CourseId[]>(
 		COURSE_IDS.slice(0, 2),
@@ -142,6 +143,15 @@ export function LandingPage() {
 		});
 		return () => window.removeEventListener("scroll", onScroll);
 	}, []);
+
+	useEffect(() => {
+		if (!gradeDialogOpen) return;
+		const onKeyDown = (e: KeyboardEvent) => {
+			if (e.key === "Escape") setGradeDialogOpen(false);
+		};
+		window.addEventListener("keydown", onKeyDown);
+		return () => window.removeEventListener("keydown", onKeyDown);
+	}, [gradeDialogOpen]);
 
 	// Sticky mobile bar: shown once the grade picker scrolls away, hidden over the buy card.
 	useEffect(() => {
@@ -268,13 +278,13 @@ export function LandingPage() {
 						<a href="#reviews">Reviews</a>
 						<a href="#faq">FAQ</a>
 					</nav>
-					<a
+					<button
+						type="button"
 						className="btn btn-primary btn-sm"
-						href="#buy"
-						onClick={goTo("buy")}
+						onClick={() => setGradeDialogOpen(true)}
 					>
 						Enroll
-					</a>
+					</button>
 				</div>
 			</header>
 
@@ -333,14 +343,19 @@ export function LandingPage() {
 												className="sw"
 												aria-hidden="true"
 											/>
-											<span>
-												Grade {grade} takes{" "}
-												<b>
-													Level {gradeCourse.level}:{" "}
-													{gradeCourse.title}
-												</b>
-												, taught by{" "}
-												{gradeCourse.teacher}.
+											<span className="match-copy">
+												<span>
+													Grade {grade} takes{" "}
+													<b>
+														Level{" "}
+														{gradeCourse.level}:{" "}
+														{gradeCourse.title}
+													</b>
+												</span>
+												<small>
+													Taught by{" "}
+													{gradeCourse.teacher}
+												</small>
 											</span>
 										</>
 									) : (
@@ -355,6 +370,14 @@ export function LandingPage() {
 										className="btn btn-primary"
 										href="#course"
 										onClick={goTo("course")}
+										style={
+											gradeCourse
+												? levelVars(
+														gradeCourse.color,
+														gradeCourse.on,
+													)
+												: undefined
+										}
 									>
 										{grade
 											? `See the Level ${course.level} course`
@@ -1231,12 +1254,13 @@ export function LandingPage() {
 										<dd>Yes</dd>
 									</div>
 								</dl>
-								<a
+								<button
+									type="button"
 									className="btn btn-primary btn-block"
-									href="#courses"
+									onClick={() => setGradeDialogOpen(true)}
 								>
 									Choose a level
-								</a>
+								</button>
 							</article>
 							<article className="plan">
 								<h3>Live 1-on-1 programme</h3>
@@ -1535,9 +1559,13 @@ export function LandingPage() {
 							</p>
 						</div>
 						<div className="btns">
-							<a className="btn btn-primary" href="#courses">
+							<button
+								type="button"
+								className="btn btn-primary"
+								onClick={() => setGradeDialogOpen(true)}
+							>
 								Choose a level
-							</a>
+							</button>
 							<a
 								className="btn btn-quiet"
 								href={GENERAL_WA}
@@ -1647,7 +1675,10 @@ export function LandingPage() {
 				</div>
 			</footer>
 
-			<div className={`sticky ${showSticky ? "show" : ""}`}>
+			<div
+				className={`sticky ${showSticky ? "show" : ""}`}
+				style={levelVars(course.color, course.on)}
+			>
 				<div>
 					<span className="nm">
 						Level {course.level}: {course.title}
@@ -1678,6 +1709,67 @@ export function LandingPage() {
 				<Icon id="i-wa" />
 				<span className="sr">Chat with us on WhatsApp</span>
 			</a>
+
+			{gradeDialogOpen && (
+				<div className="grade-modal-backdrop">
+					<button
+						type="button"
+						className="grade-modal-dismiss"
+						aria-label="Close grade selector"
+						onClick={() => setGradeDialogOpen(false)}
+					/>
+					<div
+						className="grade-modal"
+						role="dialog"
+						aria-modal="true"
+						aria-labelledby="grade-modal-title"
+					>
+						<div className="grade-modal-head">
+							<h2 id="grade-modal-title">Your child's grade</h2>
+							<button
+								type="button"
+								className="grade-modal-close"
+								aria-label="Close"
+								onClick={() => setGradeDialogOpen(false)}
+							>
+								×
+							</button>
+						</div>
+						<p className="grade-modal-sub">
+							Tap a grade to jump to the right course level.
+						</p>
+						<fieldset
+							className="chips"
+							aria-labelledby="grade-modal-title"
+							style={{
+								border: 0,
+								padding: 0,
+								marginInline: 0,
+							}}
+						>
+							{GRADES.map((g) => (
+								<button
+									key={g}
+									type="button"
+									className="chip"
+									aria-label={`Grade ${g}`}
+									aria-pressed={grade === g}
+									onClick={() => {
+										onGrade(g);
+										setGradeDialogOpen(false);
+										window.setTimeout(
+											() => scrollToId("course"),
+											50,
+										);
+									}}
+								>
+									{g}
+								</button>
+							))}
+						</fieldset>
+					</div>
+				</div>
+			)}
 		</>
 	);
 }
