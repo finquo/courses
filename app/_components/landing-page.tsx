@@ -116,7 +116,6 @@ export function LandingPage() {
 
 	const course = COURSES.find((c) => c.id === courseId) ?? COURSES[0];
 	const mock = COURSES.find((c) => c.id === mockId) ?? COURSES[0];
-	const gradeCourse = COURSES.find((c) => grade && c.grades.includes(grade));
 
 	// The pill over the hero photo cross-fades to the selected level.
 	useEffect(() => {
@@ -306,84 +305,14 @@ export function LandingPage() {
 								finished. Learn from anywhere, in any time zone.
 							</p>
 
-							<div className="picker" ref={pickerRef}>
-								<p id="cls-q">Your child's grade</p>
-								<fieldset
-									className="chips"
-									aria-labelledby="cls-q"
-									style={{
-										border: 0,
-										padding: 0,
-										marginInline: 0,
-									}}
+							<div ref={pickerRef} style={{ marginTop: 26 }}>
+								<button
+									type="button"
+									className="btn btn-primary"
+									onClick={() => setGradeDialogOpen(true)}
 								>
-									{GRADES.map((g) => (
-										<button
-											key={g}
-											type="button"
-											className="chip"
-											aria-label={`Grade ${g}`}
-											aria-pressed={grade === g}
-											onClick={() => onGrade(g)}
-										>
-											{g}
-										</button>
-									))}
-								</fieldset>
-								<p
-									className="match"
-									aria-live="polite"
-									style={levelVars(
-										gradeCourse?.color ?? course.color,
-									)}
-								>
-									{gradeCourse ? (
-										<>
-											<span
-												className="sw"
-												aria-hidden="true"
-											/>
-											<span className="match-copy">
-												<span>
-													Grade {grade} takes{" "}
-													<b>
-														Level{" "}
-														{gradeCourse.level}:{" "}
-														{gradeCourse.title}
-													</b>
-												</span>
-												<small>
-													Taught by{" "}
-													{gradeCourse.teacher}
-												</small>
-											</span>
-										</>
-									) : (
-										<span>
-											Tap a grade to see the right course.
-										</span>
-									)}
-								</p>
-								<div className="buyline">
-									<PriceBox id={course.id} />
-									<a
-										className="btn btn-primary"
-										href="#course"
-										onClick={goTo("course")}
-										style={
-											gradeCourse
-												? levelVars(
-														gradeCourse.color,
-														gradeCourse.on,
-													)
-												: undefined
-										}
-									>
-										{grade
-											? `See the Level ${course.level} course`
-											: "See the course"}
-									</a>
-								</div>
+									Enroll Now
+								</button>
 							</div>
 							<p className="taught">
 								<span className="stack" aria-hidden="true">
@@ -535,7 +464,8 @@ export function LandingPage() {
 										</div>
 										<div className="card-body">
 											<h3>
-												Level {c.level}: {c.title}
+												Financial Literacy: Level{" "}
+												{c.level}
 											</h3>
 											<p className="for">
 												<img
@@ -599,10 +529,6 @@ export function LandingPage() {
 													</span>
 												)}
 												<span>
-													<Icon id="i-report" />
-													Portal progress
-												</span>
-												<span>
 													<Icon id="i-globe" />
 													English or Malayalam
 												</span>
@@ -621,7 +547,7 @@ export function LandingPage() {
 													)
 												}
 											>
-												Choose
+												Enroll
 											</button>
 										</div>
 									</article>
@@ -870,7 +796,7 @@ export function LandingPage() {
 										data-ev="enrol_click"
 										data-level={course.level}
 									>
-										Purchase Level {course.level}
+										Enroll Level {course.level} now
 									</a>
 									<a
 										className="btn btn-quiet btn-block"
@@ -937,7 +863,7 @@ export function LandingPage() {
 									{course.modules.map((m, i) =>
 										course.lessons ? (
 											<li className="has-l" key={m}>
-												<details open={i === 0}>
+												<details>
 													<summary>
 														<span className="mn">
 															{i + 1}
@@ -1716,7 +1642,7 @@ export function LandingPage() {
 					>
 						<div className="grade-modal-head">
 							<h2 id="grade-modal-title">
-								What's your child's grade?
+								What's your child's grade/class?
 							</h2>
 							<button
 								type="button"
