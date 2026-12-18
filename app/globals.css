@@ -332,6 +332,11 @@ button {
 	font-size: 14.5px;
 	color: var(--muted);
 }
+.grade-modal-foot {
+	display: flex;
+	justify-content: flex-end;
+	margin-top: 16px;
+}
 .match {
 	display: flex;
 	align-items: center;

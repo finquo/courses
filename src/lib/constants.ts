@@ -330,7 +330,7 @@ export const INCLUDED = [
 	{ icon: "i-book", text: "10 modules" },
 	{ icon: "i-video", text: "3 to 4 hours of video (50+ lessons)" },
 	{ icon: "i-quiz", text: "A quiz after every module" },
-	{ icon: "i-report", text: "Parent report after each module" },
+	{ icon: "i-report", text: "Student progress tracking on the portal" },
 	{ icon: "i-cert", text: "Certificate of completion" },
 	{ icon: "i-cal", text: "2 years of access" },
 	{ icon: "i-device", text: "Phone, tablet or laptop" },

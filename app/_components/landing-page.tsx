@@ -301,9 +301,9 @@ export function LandingPage() {
 								to 12, in English or{" "}
 								<span className="ml">മലയാളം</span>. Short video
 								lessons, a quiz after every module and a
-								certificate at the end. Parents get a report as
-								each module is finished. Learn from anywhere, in
-								any time zone.
+								certificate at the end. Parents can check
+								progress on the portal as each module is
+								finished. Learn from anywhere, in any time zone.
 							</p>
 
 							<div className="picker" ref={pickerRef}>
@@ -600,7 +600,7 @@ export function LandingPage() {
 												)}
 												<span>
 													<Icon id="i-report" />
-													Parent reports
+													Portal progress
 												</span>
 												<span>
 													<Icon id="i-globe" />
@@ -1034,8 +1034,8 @@ export function LandingPage() {
 						<div className="sec-head">
 							<h2>See inside the course</h2>
 							<p>
-								What your child sees in each lesson, and the
-								report you get after every module.
+								What your child sees in each lesson, and how you
+								track their progress on the portal.
 							</p>
 						</div>
 						<div className="shots">
@@ -1087,7 +1087,7 @@ export function LandingPage() {
 									loading="lazy"
 								/>
 								<figcaption>
-									a report for you after every module
+									check students progress after every module
 								</figcaption>
 							</figure>
 							<ol className="steps">
@@ -1112,8 +1112,7 @@ export function LandingPage() {
 									<h3>Pass the module quiz</h3>
 									<p>
 										5 questions at the end of each module. A
-										score of 4 unlocks the next one, and
-										parents get a report.
+										score of 4 unlocks the next one.
 									</p>
 								</li>
 								<li className="step">
@@ -1144,8 +1143,8 @@ export function LandingPage() {
 							</li>
 							<li>
 								<Icon id="i-report" />
-								Parents get a progress report every time a
-								module is finished.
+								Parents can see the student's activity &amp;
+								progress on the portal
 							</li>
 						</ul>
 					</div>
@@ -1233,10 +1232,6 @@ export function LandingPage() {
 										<dd>English or Malayalam</dd>
 									</div>
 									<div>
-										<dt>Parent reports</dt>
-										<dd>After each module</dd>
-									</div>
-									<div>
 										<dt>Access</dt>
 										<dd>2 years</dd>
 									</div>
@@ -1277,6 +1272,10 @@ export function LandingPage() {
 									<div>
 										<dt>Extras</dt>
 										<dd>Worksheets, capstone, bonus</dd>
+									</div>
+									<div>
+										<dt>Parent reports</dt>
+										<dd>Yes</dd>
 									</div>
 									<div>
 										<dt>Certificate</dt>
@@ -1476,8 +1475,8 @@ export function LandingPage() {
 							<details>
 								<summary>Will parents see progress?</summary>
 								<p>
-									Yes. Parents get a report each time their
-									child finishes a module.
+									Yes. Parents can see the student's activity
+									and progress on the portal.
 								</p>
 							</details>
 							<details>
@@ -1716,7 +1715,9 @@ export function LandingPage() {
 						aria-labelledby="grade-modal-title"
 					>
 						<div className="grade-modal-head">
-							<h2 id="grade-modal-title">Your child's grade</h2>
+							<h2 id="grade-modal-title">
+								What's your child's grade?
+							</h2>
 							<button
 								type="button"
 								className="grade-modal-close"
@@ -1758,6 +1759,15 @@ export function LandingPage() {
 								</button>
 							))}
 						</fieldset>
+						<div className="grade-modal-foot">
+							<button
+								type="button"
+								className="btn btn-quiet btn-sm"
+								onClick={() => setGradeDialogOpen(false)}
+							>
+								Close
+							</button>
+						</div>
 					</div>
 				</div>
 			)}

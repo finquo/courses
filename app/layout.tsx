@@ -7,7 +7,7 @@ import GoogleAnalytics from "./_components/google-analytics";
 import MetaPixel from "./_components/meta-pixel";
 
 const title = "Finquo Junior | Recorded Financial Literacy Courses";
-const description = `Recorded financial literacy courses for Grade 4 to 12 in English and Malayalam. 10 modules, 3 to 4 hours of video, quizzes, parent reports and a certificate, with 2 years of access. ${PRICE_LABEL} including GST.`;
+const description = `Recorded financial literacy courses for Grade 4 to 12 in English and Malayalam. 10 modules, 3 to 4 hours of video, quizzes, progress tracking and a certificate, with 2 years of access. ${PRICE_LABEL} including GST.`;
 
 // Social crawlers need absolute image URLs.
 export const metadata: Metadata = {
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 		],
 		siteName: "Finquo Junior",
 		title: "Financial literacy courses for Grade 4 to 12 | Finquo Junior",
-		description: `Recorded video courses with quizzes, parent reports and a certificate. English or Malayalam, 2 years of access, ${PRICE_LABEL} per course.`,
+		description: `Recorded video courses with quizzes, progress tracking and a certificate. English or Malayalam, 2 years of access, ${PRICE_LABEL} per course.`,
 	},
 	twitter: {
 		card: "summary_large_image",
