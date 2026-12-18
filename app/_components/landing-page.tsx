@@ -614,7 +614,11 @@ export function LandingPage() {
 												type="button"
 												className="btn btn-primary btn-sm btn-block"
 												onClick={() =>
-													onCard(c.id, c.level, "buy")
+													onCard(
+														c.id,
+														c.level,
+														"course",
+													)
 												}
 											>
 												Choose
@@ -1675,8 +1679,8 @@ export function LandingPage() {
 				</div>
 				<a
 					className="btn btn-primary"
-					href="#buy"
-					onClick={goTo("buy")}
+					href="#course"
+					onClick={goTo("course")}
 				>
 					Enroll
 				</a>
