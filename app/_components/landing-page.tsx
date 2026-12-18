@@ -612,25 +612,12 @@ export function LandingPage() {
 										<div className="card-acts">
 											<button
 												type="button"
-												className="btn btn-quiet btn-sm"
-												onClick={() =>
-													onCard(
-														c.id,
-														c.level,
-														"course",
-													)
-												}
-											>
-												View course
-											</button>
-											<button
-												type="button"
-												className="btn btn-primary btn-sm"
+												className="btn btn-primary btn-sm btn-block"
 												onClick={() =>
 													onCard(c.id, c.level, "buy")
 												}
 											>
-												Enroll
+												Choose
 											</button>
 										</div>
 									</article>
@@ -737,7 +724,7 @@ export function LandingPage() {
 										.map((c) => c.level)
 										.join("+")}
 								>
-									Enroll in the bundle
+									Purchase the bundle
 								</a>
 							</div>
 						</div>
@@ -879,7 +866,7 @@ export function LandingPage() {
 										data-ev="enrol_click"
 										data-level={course.level}
 									>
-										Enroll in Level {course.level}
+										Purchase Level {course.level}
 									</a>
 									<a
 										className="btn btn-quiet btn-block"
