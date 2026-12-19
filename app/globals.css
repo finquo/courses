@@ -128,8 +128,19 @@ button {
 	cursor: pointer;
 	white-space: nowrap;
 	transition:
-		background 0.15s,
-		box-shadow 0.15s;
+		background-color 0.22s ease,
+		color 0.22s ease,
+		border-color 0.22s ease,
+		transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+		box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 10px 22px -10px rgba(26, 22, 64, 0.28);
+}
+.btn:active {
+	transform: translateY(0) scale(0.97);
+	box-shadow: 0 2px 8px -4px rgba(26, 22, 64, 0.2);
 }
 .btn-primary {
 	background: var(--primary);
@@ -246,29 +257,38 @@ button {
 }
 .chips {
 	display: grid;
-	grid-template-columns: repeat(9, minmax(0, 1fr));
-	gap: 5px;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 8px;
 	margin-top: 10px;
 }
 .chip {
 	min-height: 46px;
 	padding: 0;
-	border: 0;
+	border: 1.5px solid var(--lc, var(--line-2));
 	border-radius: var(--r-sm);
 	background: var(--surface);
 	font-size: 16px;
 	font-weight: 700;
 	cursor: pointer;
 	transition:
-		background 0.15s,
-		color 0.15s;
+		background-color 0.16s ease,
+		border-color 0.16s ease,
+		color 0.16s ease,
+		transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+		box-shadow 0.18s ease;
 }
 .chip:hover {
-	background: var(--primary-soft);
+	background: color-mix(in srgb, var(--lc, var(--primary)) 16%, var(--paper));
+	transform: translateY(-2px);
+	box-shadow: 0 6px 14px -8px rgba(26, 22, 64, 0.28);
+}
+.chip:active {
+	transform: translateY(0) scale(0.95);
 }
 .chip[aria-pressed="true"] {
-	background: var(--ink);
-	color: #fff;
+	background: var(--lc, var(--ink));
+	border-color: var(--lc, var(--ink));
+	color: var(--on, #fff);
 }
 .picker .buyline .btn-primary {
 	background: var(--lc, var(--primary));
@@ -292,6 +312,7 @@ button {
 	background: rgba(26, 22, 64, 0.56);
 	backdrop-filter: blur(4px);
 	cursor: pointer;
+	animation: modal-backdrop-in 0.22s ease both;
 }
 .grade-modal {
 	position: relative;
@@ -302,6 +323,13 @@ button {
 	border-radius: var(--r-xl);
 	background: var(--paper);
 	box-shadow: var(--lift);
+	animation: modal-pop-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.grade-modal-backdrop.is-closing .grade-modal-dismiss {
+	animation: modal-backdrop-out 0.18s ease forwards;
+}
+.grade-modal-backdrop.is-closing .grade-modal {
+	animation: modal-pop-out 0.18s cubic-bezier(0.4, 0, 1, 1) forwards;
 }
 .grade-modal-head {
 	display: flex;
@@ -326,6 +354,16 @@ button {
 	cursor: pointer;
 	display: grid;
 	place-items: center;
+	transition:
+		background-color 0.16s ease,
+		transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.grade-modal-close:hover {
+	background: var(--line);
+	transform: scale(1.06);
+}
+.grade-modal-close:active {
+	transform: scale(0.94);
 }
 .grade-modal-sub {
 	margin-top: 6px;
@@ -660,6 +698,15 @@ button {
 	background: var(--paper);
 	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lc) 40%, var(--line));
 	overflow: hidden;
+	transition:
+		transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+		box-shadow 0.25s ease;
+}
+.card:hover {
+	transform: translateY(-4px);
+	box-shadow:
+		inset 0 0 0 1.5px color-mix(in srgb, var(--lc) 60%, var(--line)),
+		0 18px 36px -22px rgba(26, 22, 64, 0.28);
 }
 .card.sel {
 	box-shadow: inset 0 0 0 2px var(--lc, var(--primary));
@@ -816,6 +863,10 @@ button {
 	border-radius: 10px;
 	box-shadow: 0 12px 26px -14px rgba(26, 22, 64, 0.5);
 	transform: rotate(-4deg);
+	transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bundle:hover .b-photo {
+	transform: rotate(-1.5deg) scale(1.03);
 }
 .b-photo img {
 	display: block;
@@ -853,16 +904,35 @@ button {
 	box-shadow: inset 0 0 0 1.5px #efd9a6;
 	cursor: pointer;
 	font-size: 15px;
+	transition:
+		transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+		box-shadow 0.22s ease,
+		background-color 0.22s ease;
+}
+.b-pick label:hover {
+	transform: translateY(-2px);
+	box-shadow:
+		inset 0 0 0 1.5px
+		color-mix(in srgb, var(--lc, var(--primary)) 45%, #efd9a6),
+		0 8px 18px -12px rgba(26, 22, 64, 0.22);
+}
+.b-pick label:active {
+	transform: scale(0.985);
 }
 .b-pick input {
 	width: 20px;
 	height: 20px;
 	margin: 0;
-	accent-color: var(--primary);
+	accent-color: var(--lc, var(--primary));
 	flex: none;
+	transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.b-pick input:checked {
+	transform: scale(1.08);
 }
 .b-pick label:has(input:checked) {
-	box-shadow: inset 0 0 0 2px var(--primary);
+	background: color-mix(in srgb, var(--lc, var(--primary)) 8%, var(--paper));
+	box-shadow: inset 0 0 0 2px var(--lc, var(--primary));
 }
 .b-pick small {
 	display: block;
@@ -880,6 +950,7 @@ button {
 .b-sum {
 	font-size: 15px;
 	color: var(--ink-2);
+	animation: tab-enter 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .b-sum .price {
 	font-size: 34px;
@@ -913,8 +984,12 @@ button {
 	color: var(--on, #fff);
 	padding: 30px 0 34px;
 	transition:
-		background-color 0.2s ease,
-		color 0.2s ease;
+		background-color 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+		color 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.d-head-body,
+.tab-panel {
+	animation: tab-enter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .lvsw {
 	display: inline-grid;
@@ -940,8 +1015,13 @@ button {
 	font-weight: 650;
 	font-size: 14px;
 	transition:
-		background-color 0.15s ease,
-		color 0.15s ease;
+		background-color 0.22s ease,
+		color 0.22s ease,
+		transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+		box-shadow 0.22s ease;
+}
+.lvsw button:active {
+	transform: scale(0.97);
 }
 .lvsw button:hover:not([aria-selected="true"]) {
 	background: color-mix(in srgb, var(--lc) 16%, transparent);
@@ -1367,7 +1447,7 @@ button {
 }
 .t-card {
 	display: grid;
-	grid-template-columns: 116px 1fr;
+	grid-template-columns: 1fr;
 	border-radius: var(--r-lg);
 	background: var(--paper);
 	box-shadow: inset 0 0 0 1px var(--line);
@@ -1379,10 +1459,10 @@ button {
 .t-ph {
 	display: block;
 	width: 100%;
-	height: 100%;
-	min-height: 160px;
+	height: auto;
+	aspect-ratio: 1 / 1.06;
 	object-fit: cover;
-	object-position: center 12%;
+	object-position: center top;
 	mix-blend-mode: multiply;
 }
 .t-in {
@@ -1934,6 +2014,10 @@ footer .legal {
 }
 
 @media (min-width: 600px) {
+	.chips {
+		grid-template-columns: repeat(9, minmax(0, 1fr));
+		gap: 5px;
+	}
 	.proof ul {
 		display: flex;
 		flex-wrap: wrap;
@@ -2003,18 +2087,6 @@ footer .legal {
 	.teachers {
 		grid-template-columns: repeat(3, 1fr);
 		align-items: start;
-	}
-	.t-card {
-		grid-template-columns: 1fr;
-	}
-	.t-ph {
-		height: auto;
-		min-height: 0;
-		aspect-ratio: 1 / 1.06;
-		object-position: center top;
-	}
-	.teachers .t-card:nth-child(2) {
-		margin-top: 22px;
 	}
 	.rv-grid {
 		grid-template-columns: repeat(3, 1fr);
@@ -2164,6 +2236,176 @@ footer .legal {
 	*,
 	*::before,
 	*::after {
+		animation: none !important;
 		transition: none !important;
 	}
+	[data-reveal] {
+		opacity: 1 !important;
+		transform: none !important;
+	}
+}
+
+/* Animations & scroll reveals */
+@keyframes hero-enter {
+	from {
+		opacity: 0;
+		transform: translateY(16px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+@keyframes tab-enter {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+@keyframes modal-backdrop-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+@keyframes modal-backdrop-out {
+	from {
+		opacity: 1;
+	}
+	to {
+		opacity: 0;
+	}
+}
+@keyframes modal-pop-in {
+	from {
+		opacity: 0;
+		transform: translateY(14px) scale(0.96);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+@keyframes modal-pop-out {
+	from {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+	to {
+		opacity: 0;
+		transform: translateY(10px) scale(0.97);
+	}
+}
+@keyframes details-open {
+	from {
+		opacity: 0;
+		transform: translateY(-4px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.hero-copy {
+	animation: hero-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-shot {
+	animation: hero-enter 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+[data-reveal] {
+	opacity: 0;
+	transform: translateY(22px);
+	transition:
+		opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+		transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-reveal].is-visible {
+	opacity: 1;
+	transform: none;
+}
+
+.cards[data-reveal] > .card,
+.teachers[data-reveal] > .t-card,
+.shots[data-reveal] > .shot,
+.compare[data-reveal] > .plan {
+	opacity: 0;
+	transform: translateY(18px);
+	transition:
+		opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+		transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+		box-shadow 0.25s ease;
+}
+.cards[data-reveal].is-visible > .card,
+.teachers[data-reveal].is-visible > .t-card,
+.shots[data-reveal].is-visible > .shot,
+.compare[data-reveal].is-visible > .plan {
+	opacity: 1;
+	transform: none;
+}
+.cards[data-reveal].is-visible > .card:nth-child(2),
+.teachers[data-reveal].is-visible > .t-card:nth-child(2),
+.shots[data-reveal].is-visible > .shot:nth-child(2),
+.compare[data-reveal].is-visible > .plan:nth-child(2) {
+	transition-delay: 0.08s;
+}
+.cards[data-reveal].is-visible > .card:nth-child(3),
+.teachers[data-reveal].is-visible > .t-card:nth-child(3),
+.shots[data-reveal].is-visible > .shot:nth-child(3) {
+	transition-delay: 0.16s;
+}
+.shots[data-reveal].is-visible > .shot:nth-child(4) {
+	transition-delay: 0.22s;
+}
+.cards[data-reveal].is-visible > .card:hover,
+.teachers[data-reveal].is-visible > .t-card:hover,
+.shots[data-reveal].is-visible > .shot:hover,
+.compare[data-reveal].is-visible > .plan:hover {
+	transition-delay: 0s;
+}
+
+#course .buy,
+#course .buy .btn-primary,
+#course .buy .btn-quiet,
+#course .learn,
+#course .mods,
+#course .mods > li + li,
+#course .incl,
+#course .lang span,
+#course .more,
+#course .inst small,
+#course .ic,
+.sticky .btn-primary {
+	transition:
+		background-color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+		color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+		border-color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+		box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+		transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.t-card,
+.rv-card,
+.plan,
+.step {
+	transition:
+		transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+		box-shadow 0.25s ease;
+}
+.t-card:hover,
+.rv-card:hover,
+.plan:hover,
+.step:hover {
+	transform: translateY(-3px);
+}
+
+details[open] > *:not(summary) {
+	animation: details-open 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
 }

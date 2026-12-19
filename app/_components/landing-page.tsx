@@ -104,6 +104,8 @@ export function LandingPage() {
 	const [search, setSearch] = useState("");
 	const [grade, setGrade] = useState<number | null>(null);
 	const [gradeDialogOpen, setGradeDialogOpen] = useState(false);
+	const [gradeDialogClosing, setGradeDialogClosing] = useState(false);
+	const closeTimerRef = useRef<number | null>(null);
 	const [showAll, setShowAll] = useState(false);
 	const [bundleIds, setBundleIds] = useState<CourseId[]>(
 		COURSE_IDS.slice(0, 2),
@@ -143,14 +145,72 @@ export function LandingPage() {
 		return () => window.removeEventListener("scroll", onScroll);
 	}, []);
 
+	const openGradeDialog = () => {
+		if (closeTimerRef.current !== null) {
+			window.clearTimeout(closeTimerRef.current);
+			closeTimerRef.current = null;
+		}
+		setGradeDialogClosing(false);
+		setGradeDialogOpen(true);
+	};
+
+	const closeGradeDialog = () => {
+		if (!gradeDialogOpen || gradeDialogClosing) return;
+		if (prefersReducedMotion()) {
+			setGradeDialogOpen(false);
+			setGradeDialogClosing(false);
+			return;
+		}
+		setGradeDialogClosing(true);
+		closeTimerRef.current = window.setTimeout(() => {
+			setGradeDialogOpen(false);
+			setGradeDialogClosing(false);
+			closeTimerRef.current = null;
+		}, 200);
+	};
+
+	useEffect(() => {
+		return () => {
+			if (closeTimerRef.current !== null) {
+				window.clearTimeout(closeTimerRef.current);
+			}
+		};
+	}, []);
+
+	useEffect(() => {
+		const targets = Array.from(
+			document.querySelectorAll<HTMLElement>("[data-reveal]"),
+		);
+		if (targets.length === 0) return;
+		if (
+			prefersReducedMotion() ||
+			typeof IntersectionObserver === "undefined"
+		) {
+			for (const el of targets) el.classList.add("is-visible");
+			return;
+		}
+		const observer = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					if (!entry.isIntersecting) continue;
+					entry.target.classList.add("is-visible");
+					observer.unobserve(entry.target);
+				}
+			},
+			{ threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+		);
+		for (const el of targets) observer.observe(el);
+		return () => observer.disconnect();
+	}, []);
+
 	useEffect(() => {
 		if (!gradeDialogOpen) return;
 		const onKeyDown = (e: KeyboardEvent) => {
-			if (e.key === "Escape") setGradeDialogOpen(false);
+			if (e.key === "Escape") closeGradeDialog();
 		};
 		window.addEventListener("keydown", onKeyDown);
 		return () => window.removeEventListener("keydown", onKeyDown);
-	}, [gradeDialogOpen]);
+	}, [gradeDialogOpen, gradeDialogClosing]);
 
 	// Sticky mobile bar: shown once the grade picker scrolls away, hidden over the buy card.
 	useEffect(() => {
@@ -227,22 +287,6 @@ export function LandingPage() {
 		track("grade_selected", { grade: g, level: c.level });
 	};
 
-	const onCard = (id: CourseId, level: number, target: "course" | "buy") => {
-		selectCourse(id);
-		track(target === "course" ? "course_card_view" : "course_card_enrol", {
-			level,
-		});
-		trackMetaEvent({
-			event: target === "course" ? "ViewContent" : "AddToCart",
-			customData: {
-				contentIds: [id],
-				value: coursePrice(id).payable,
-				currency: "INR",
-			},
-		});
-		window.setTimeout(() => scrollToId(target), 50);
-	};
-
 	const stats = courseStats(course.id);
 	const courseSummaryParts = [
 		stats.moduleCount > 0
@@ -280,7 +324,7 @@ export function LandingPage() {
 					<button
 						type="button"
 						className="btn btn-primary btn-sm"
-						onClick={() => setGradeDialogOpen(true)}
+						onClick={openGradeDialog}
 					>
 						Enroll
 					</button>
@@ -309,7 +353,7 @@ export function LandingPage() {
 								<button
 									type="button"
 									className="btn btn-primary"
-									onClick={() => setGradeDialogOpen(true)}
+									onClick={openGradeDialog}
 								>
 									Enroll Now
 								</button>
@@ -403,7 +447,7 @@ export function LandingPage() {
 
 				<section className="proof" aria-label="At a glance">
 					<div className="wrap">
-						<ul>
+						<ul data-reveal="">
 							<li>
 								<b>1,200+</b>
 								families enrolled
@@ -426,14 +470,14 @@ export function LandingPage() {
 
 				<section className="sec" id="courses">
 					<div className="wrap">
-						<div className="sec-head">
+						<div className="sec-head" data-reveal="">
 							<h2>Choose a level</h2>
 							<p>
 								Each level covers three school years. Every
 								level costs the same, in either language.
 							</p>
 						</div>
-						<div className="cards">
+						<div className="cards" data-reveal="">
 							{COURSES.map((c) => {
 								const s = courseStats(c.id);
 								const hasStats =
@@ -539,13 +583,22 @@ export function LandingPage() {
 											<button
 												type="button"
 												className="btn btn-primary btn-sm btn-block"
-												onClick={() =>
-													onCard(
-														c.id,
-														c.level,
-														"course",
-													)
-												}
+												onClick={() => {
+													track("course_card_enrol", {
+														level: c.level,
+													});
+													trackMetaEvent({
+														event: "AddToCart",
+														customData: {
+															contentIds: [c.id],
+															value: coursePrice(
+																c.id,
+															).payable,
+															currency: "INR",
+														},
+													});
+													openGradeDialog();
+												}}
 											>
 												Enroll
 											</button>
@@ -555,7 +608,7 @@ export function LandingPage() {
 							})}
 						</div>
 
-						<div className="bundle" id="bundle">
+						<div className="bundle" id="bundle" data-reveal="">
 							<div className="b-intro">
 								<figure className="b-photo">
 									<img
@@ -586,7 +639,10 @@ export function LandingPage() {
 									Courses in your bundle
 								</legend>
 								{COURSES.map((c) => (
-									<label key={c.id}>
+									<label
+										key={c.id}
+										style={levelVars(c.color, c.on)}
+									>
 										<input
 											type="checkbox"
 											checked={bundleIds.includes(c.id)}
@@ -611,7 +667,11 @@ export function LandingPage() {
 								))}
 							</fieldset>
 							<div className="b-total">
-								<div className="b-sum" aria-live="polite">
+								<div
+									className="b-sum"
+									aria-live="polite"
+									key={`${picked.length}-${total}`}
+								>
 									{bundleReady ? (
 										<>
 											<span className="price">
@@ -701,40 +761,42 @@ export function LandingPage() {
 									</button>
 								))}
 							</div>
-							<h2 id="d-title">
-								Financial Literacy Level {course.level}:{" "}
-								{course.title}
-							</h2>
-							<p className="blurb">{course.blurb}</p>
-							<div className="d-facts">
-								<span>
-									<Icon id="i-user" />
+							<div className="d-head-body" key={course.id}>
+								<h2 id="d-title">
+									Financial Literacy Level {course.level}:{" "}
+									{course.title}
+								</h2>
+								<p className="blurb">{course.blurb}</p>
+								<div className="d-facts">
 									<span>
-										For <b>{course.gradeLabel}</b>
+										<Icon id="i-user" />
+										<span>
+											For <b>{course.gradeLabel}</b>
+										</span>
 									</span>
-								</span>
-								<span>
-									<Icon id="i-video" />
 									<span>
-										{courseSummaryParts.length > 0 ? (
-											courseSummaryParts.join(" · ")
-										) : (
-											<b>Coming soon</b>
-										)}
+										<Icon id="i-video" />
+										<span>
+											{courseSummaryParts.length > 0 ? (
+												courseSummaryParts.join(" · ")
+											) : (
+												<b>Coming soon</b>
+											)}
+										</span>
 									</span>
-								</span>
-								<span>
-									<Icon id="i-globe" />
 									<span>
-										<b>English</b> or <b>Malayalam</b>
+										<Icon id="i-globe" />
+										<span>
+											<b>English</b> or <b>Malayalam</b>
+										</span>
 									</span>
-								</span>
-								<span>
-									<Icon id="i-cert" />
 									<span>
-										<b>Certificate</b> on completion
+										<Icon id="i-cert" />
+										<span>
+											<b>Certificate</b> on completion
+										</span>
 									</span>
-								</span>
+								</div>
 							</div>
 						</div>
 					</div>
@@ -837,7 +899,7 @@ export function LandingPage() {
 							</div>
 						</aside>
 
-						<div className="d-main">
+						<div className="d-main tab-panel" key={course.id}>
 							<div>
 								<h3>What your child will learn</h3>
 								<ul className="learn">
@@ -957,14 +1019,14 @@ export function LandingPage() {
 
 				<section className="sec" id="inside">
 					<div className="wrap">
-						<div className="sec-head">
+						<div className="sec-head" data-reveal="">
 							<h2>See inside the course</h2>
 							<p>
 								What your child sees in each lesson, and how you
 								track their progress on the portal.
 							</p>
 						</div>
-						<div className="shots">
+						<div className="shots" data-reveal="">
 							{PRODUCT_SHOTS.map((s) => (
 								<figure
 									key={s.src}
@@ -996,14 +1058,14 @@ export function LandingPage() {
 
 				<section className="sec alt" id="how">
 					<div className="wrap">
-						<div className="sec-head">
+						<div className="sec-head" data-reveal="">
 							<h2>How the course works</h2>
 							<p>
 								The same simple path in every level, so your
 								child always knows what comes next.
 							</p>
 						</div>
-						<div className="how-grid">
+						<div className="how-grid" data-reveal="">
 							<figure className="how-photo">
 								<img
 									src="/photos/parent.jpg"
@@ -1078,14 +1140,14 @@ export function LandingPage() {
 
 				<section className="sec" id="teachers">
 					<div className="wrap">
-						<div className="sec-head">
+						<div className="sec-head" data-reveal="">
 							<h2>Meet the instructors</h2>
 							<p>
 								One instructor teaches each level, from the
 								first video to the last.
 							</p>
 						</div>
-						<div className="teachers">
+						<div className="teachers" data-reveal="">
 							{COURSES.map((c) => (
 								<article
 									className="t-card"
@@ -1121,14 +1183,14 @@ export function LandingPage() {
 
 				<section className="sec alt">
 					<div className="wrap">
-						<div className="sec-head">
+						<div className="sec-head" data-reveal="">
 							<h2>Recorded course or live classes?</h2>
 							<p>
 								Both are run by the Finquo Junior team. The
 								recorded course is the easiest place to start.
 							</p>
 						</div>
-						<div className="compare">
+						<div className="compare" data-reveal="">
 							<article className="plan on">
 								<span className="flag">This course</span>
 								<h3>Recorded course</h3>
@@ -1169,7 +1231,7 @@ export function LandingPage() {
 								<button
 									type="button"
 									className="btn btn-primary btn-block"
-									onClick={() => setGradeDialogOpen(true)}
+									onClick={openGradeDialog}
 								>
 									Choose a level
 								</button>
@@ -1223,7 +1285,7 @@ export function LandingPage() {
 
 				<section className="sec" id="reviews">
 					<div className="wrap">
-						<div className="sec-head">
+						<div className="sec-head" data-reveal="">
 							<h2>What parents say</h2>
 							<p>
 								Families who have learned with Finquo Junior, in
@@ -1234,7 +1296,7 @@ export function LandingPage() {
 								programme.
 							</p>
 						</div>
-						<figure className="review">
+						<figure className="review" data-reveal="">
 							<blockquote>{lead.quote}</blockquote>
 							<figcaption>
 								<img
@@ -1250,7 +1312,7 @@ export function LandingPage() {
 								</span>
 							</figcaption>
 						</figure>
-						<div className="rv-wall">
+						<div className="rv-wall" data-reveal="">
 							<div className="rv-col">
 								<a
 									className="rv-video"
@@ -1294,10 +1356,10 @@ export function LandingPage() {
 
 				<section className="sec alt" id="faq">
 					<div className="wrap">
-						<div className="sec-head">
+						<div className="sec-head" data-reveal="">
 							<h2>Questions parents ask</h2>
 						</div>
-						<div className="faq">
+						<div className="faq" data-reveal="">
 							<details>
 								<summary>
 									Which level should my child take?
@@ -1466,7 +1528,7 @@ export function LandingPage() {
 					<svg className="cl-star" aria-hidden="true">
 						<use href="#logo" />
 					</svg>
-					<div className="wrap">
+					<div className="wrap" data-reveal="">
 						<div>
 							<h2>Start with the right level today.</h2>
 							<p>
@@ -1478,7 +1540,7 @@ export function LandingPage() {
 							<button
 								type="button"
 								className="btn btn-primary"
-								onClick={() => setGradeDialogOpen(true)}
+								onClick={openGradeDialog}
 							>
 								Choose a level
 							</button>
@@ -1627,12 +1689,14 @@ export function LandingPage() {
 			</a>
 
 			{gradeDialogOpen && (
-				<div className="grade-modal-backdrop">
+				<div
+					className={`grade-modal-backdrop ${gradeDialogClosing ? "is-closing" : ""}`}
+				>
 					<button
 						type="button"
 						className="grade-modal-dismiss"
 						aria-label="Close grade selector"
-						onClick={() => setGradeDialogOpen(false)}
+						onClick={closeGradeDialog}
 					/>
 					<div
 						className="grade-modal"
@@ -1648,7 +1712,7 @@ export function LandingPage() {
 								type="button"
 								className="grade-modal-close"
 								aria-label="Close"
-								onClick={() => setGradeDialogOpen(false)}
+								onClick={closeGradeDialog}
 							>
 								×
 							</button>
@@ -1665,31 +1729,41 @@ export function LandingPage() {
 								marginInline: 0,
 							}}
 						>
-							{GRADES.map((g) => (
-								<button
-									key={g}
-									type="button"
-									className="chip"
-									aria-label={`Grade ${g}`}
-									aria-pressed={grade === g}
-									onClick={() => {
-										onGrade(g);
-										setGradeDialogOpen(false);
-										window.setTimeout(
-											() => scrollToId("course"),
-											50,
-										);
-									}}
-								>
-									{g}
-								</button>
-							))}
+							{GRADES.map((g) => {
+								const c = COURSES.find((x) =>
+									x.grades.includes(g),
+								);
+								return (
+									<button
+										key={g}
+										type="button"
+										className="chip"
+										aria-label={`Grade ${g}`}
+										aria-pressed={grade === g}
+										style={
+											c
+												? levelVars(c.color, c.on)
+												: undefined
+										}
+										onClick={() => {
+											onGrade(g);
+											closeGradeDialog();
+											window.setTimeout(
+												() => scrollToId("course"),
+												210,
+											);
+										}}
+									>
+										{g}
+									</button>
+								);
+							})}
 						</fieldset>
 						<div className="grade-modal-foot">
 							<button
 								type="button"
 								className="btn btn-quiet btn-sm"
-								onClick={() => setGradeDialogOpen(false)}
+								onClick={closeGradeDialog}
 							>
 								Close
 							</button>
